@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Экзамен SA" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <title>Экзаменационный тренажёр (161 вопрос)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2264%22 font-family=%22system-ui,sans-serif%22 font-size=%2246%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>SA</text></svg>" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --secondary: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.11);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.11);
+      --error: #dc2626;
+      --error-bg: rgba(220, 38, 38, 0.10);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --secondary: #1e293b;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-fg: #0b1120;
+        --success: #22c55e;
+        --success-bg: rgba(34, 197, 94, 0.14);
+        --warning: #f59e0b;
+        --warning-bg: rgba(245, 158, 11, 0.14);
+        --error: #f87171;
+        --error-bg: rgba(248, 113, 113, 0.14);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --secondary: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-fg: #0b1120;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 15px; line-height: 1.45; }
+    .container { max-width: 960px; margin: 0 auto; padding: 12px 14px calc(28px + env(safe-area-inset-bottom)); }
+    @media (min-width: 640px) { .container { padding: 20px 24px 40px; } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .stack > * + * { margin-top: 12px; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .header { flex-direction: row; align-items: center; justify-content: space-between; padding: 16px 20px; } }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--secondary); border: 1px solid var(--border); color: var(--muted); }
+    .pill-warn { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); font-weight: 600; }
+    .header-controls { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+    @media (min-width: 640px) { .header-controls { justify-content: flex-end; flex-wrap: nowrap; } }
+    .prog-wrap { display: flex; align-items: center; gap: 10px; }
+    .prog-text { text-align: right; line-height: 1.2; }
+    .prog-label { font-size: 11px; color: var(--muted); }
+    .prog-val { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bar-bg { width: 88px; height: 8px; border-radius: 999px; background: var(--secondary); border: 1px solid var(--border); overflow: hidden; }
+    .bar-bg.full { width: 100%; height: 6px; border: none; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Buttons & Inputs */
+    button, select, input { font-family: inherit; font-size: 15px; color: inherit; }
+    button { cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 500; transition: background 0.15s, border-color 0.15s, opacity 0.15s; }
+    .btn:hover:not(:disabled) { background: var(--secondary); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-icon { min-width: 36px; min-height: 36px; padding: 0 8px; }
+
+    select, input[type="search"] {
+      width: 100%; min-height: 44px; padding: 8px 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px;
+    }
+    select:focus, input[type="search"]:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; -ms-overflow-style: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 14px; font-weight: 500; }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+
+    /* Quiz */
+    .pad { padding: 16px; }
+    @media (min-width: 640px) { .pad { padding: 22px; } }
+    .setup-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .check-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+    .check-label input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .quiz-meta { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+    .meta-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-counter { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+    .score-ok { color: var(--success); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .score-err { color: var(--error); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .q-num { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .q-text { font-size: 17px; font-weight: 600; line-height: 1.42; margin: 0 0 18px; }
+    @media (min-width: 640px) { .q-text { font-size: 18px; } }
+
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; min-height: 52px; padding: 12px 14px;
+      border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text); text-align: left;
+      display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.38;
+      transition: border-color 0.12s, background 0.12s, transform 0.06s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.992); }
+    .opt-btn.picked { border-color: var(--primary); background: rgba(37, 99, 235, 0.10); font-weight: 500; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); font-weight: 600; }
+    .opt-btn.wrong { border-color: var(--error); background: var(--error-bg); }
+    .opt-btn.dim { opacity: 0.58; }
+    .opt-num {
+      flex: 0 0 26px; width: 26px; height: 26px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--card);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 1px;
+    }
+
+    .exp-box { margin-top: 16px; padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 14px; line-height: 1.48; }
+    .exp-box.ok { border-color: var(--success); background: var(--success-bg); }
+    .exp-box.err { border-color: var(--error); background: var(--error-bg); }
+    .exp-title { font-weight: 700; margin-bottom: 4px; }
+    .exp-box.ok .exp-title { color: var(--success); }
+    .exp-box.err .exp-title { color: var(--error); }
+
+    .nav-row { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kbd-hint { font-size: 12px; color: var(--muted); display: none; }
+    @media (min-width: 640px) { .kbd-hint { display: block; } }
+    kbd { font-family: ui-monospace, monospace; font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); background: var(--secondary); }
+
+    /* Summary */
+    .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .sum-pct { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-box { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 12px 8px; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .stat-num { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .rev-item { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 12px; font-size: 13.5px; line-height: 1.45; }
+    .rev-item div + div { margin-top: 5px; }
+
+    /* Flashcards */
+    .flash-card { min-height: 270px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; cursor: pointer; user-select: none; }
+    @media (min-width: 640px) { .flash-card { min-height: 300px; padding: 28px; } }
+    .flash-card:hover { border-color: var(--primary); }
+    .flash-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .flash-side { color: var(--primary); font-weight: 600; }
+    .flash-body { text-align: center; font-size: 18px; font-weight: 600; line-height: 1.45; padding: 20px 0; }
+    @media (min-width: 640px) { .flash-body { font-size: 21px; } }
+    .flash-ans-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--success); font-weight: 700; margin-bottom: 8px; }
+    .flash-hint { font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .flash-foot { text-align: center; font-size: 12px; color: var(--muted); }
+    .flash-nav { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
+
+    /* Browse */
+    .browse-item { padding: 14px 16px; }
+    .browse-q { font-size: 14.5px; font-weight: 600; margin: 8px 0; line-height: 1.4; }
+    .browse-opts { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+    .browse-opts li { padding: 5px 8px; border-radius: 7px; color: var(--muted); }
+    .browse-opts li.ok { background: var(--success-bg); border: 1px solid var(--success); color: var(--text); font-weight: 600; }
+    .browse-ru { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+
+    /* Cheatsheet */
+    .cheat-card { padding: 16px; }
+    .cheat-card h3 { margin: 0 0 10px; font-size: 15px; }
+    .cheat-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .cheat-card li + li { margin-top: 5px; }
+    .cheat-card strong { color: var(--text); }
+    .cheat-card code { font-family: ui-monospace, monospace; font-size: 12.5px; padding: 1px 4px; border-radius: 4px; background: var(--secondary); color: var(--text); }
+    .tricky-box { border-color: var(--warning); padding: 16px; }
+    .tricky-box h3 { margin: 0 0 10px; font-size: 15px; color: var(--warning); }
+    .tricky-item { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+    .tricky-item b { display: block; margin-bottom: 3px; }
+    .tricky-item span { color: var(--muted); }
+    .warn-msg { font-size: 13px; color: var(--warning); background: var(--warning-bg); border: 1px solid var(--warning); border-radius: 8px; padding: 8px 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ml-auto { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="container stack">
+    <!-- Header -->
+    <header class="card header">
+      <div>
+        <div class="title-row">
+          <h1>Тренажёр к экзамену</h1>
+          <span class="pill">161 вопрос</span>
+        </div>
+        <p class="subtitle">Полная база из 34 стр. PDF · разбор и шпаргалки на русском</p>
+      </div>
+      <div class="header-controls">
+        <div class="prog-wrap">
+          <div class="prog-text">
+            <div class="prog-label">Прогресс</div>
+            <div id="globalStats" class="prog-val">0 / 161</div>
+          </div>
+          <div class="bar-bg"><div id="globalBar" class="bar-fill" style="width:0%"></div></div>
+        </div>
+        <button id="themeBtn" class="btn btn-sm btn-icon" title="Переключить тему">◐</button>
+        <button id="resetProgressBtn" class="btn btn-sm" title="Сбросить прогресс">Сброс</button>
+      </div>
+    </header>
+
+    <!-- Nav -->
+    <nav class="tabs" role="tablist">
+      <button data-tab="quiz" class="tab-btn active">Тест / Экзамен</button>
+      <button data-tab="cards" class="tab-btn">Карточки</button>
+      <button data-tab="browse" class="tab-btn">Все 161</button>
+      <button data-tab="cheatsheet" class="tab-btn">Шпаргалка</button>
+    </nav>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" class="stack">
+      <div id="quizSetup" class="card pad stack">
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="quizCat">Модуль / тема</label>
+            <select id="quizCat">
+              <option value="all">Все темы (161)</option>
+              <option value="arch">1. Архитектура и инструменты (30)</option>
+              <option value="pmba">2. PM/BA, стейкхолдеры, требования (27)</option>
+              <option value="cloud">3. Cloud, микросервисы, Docker, DevOps, Agile (18)</option>
+              <option value="ai">4. Генеративный ИИ в BA/SA/PM (19)</option>
+              <option value="sec">5. Кибербезопасность (20)</option>
+              <option value="data">6. Data Architecture и DataOps (20)</option>
+              <option value="model">7. UML, DFD, ERD/3NF и процессы (27)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="quizMode">Режим выборки</label>
+            <select id="quizMode">
+              <option value="exam30">Симуляция экзамена (30 случайных)</option>
+              <option value="all_shuffled">Все вопросы темы (перемешать)</option>
+              <option value="all_ordered">Все вопросы темы (по порядку)</option>
+              <option value="tricky">Только ловушки ключа (14)</option>
+              <option value="wrong">Только мои ошибки</option>
+              <option value="unseen">Только не решённые</option>
+              <option value="flagged">Только избранные (★)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="quizFeedback">Показ ответов</label>
+            <select id="quizFeedback">
+              <option value="instant">Сразу после выбора (+ пояснение)</option>
+              <option value="end">Режим экзамена (результат в конце)</option>
+            </select>
+          </div>
+        </div>
+        <div class="setup-footer">
+          <label class="check-label">
+            <input id="shuffleOpts" type="checkbox" checked />
+            Перемешивать варианты ответа
+          </label>
+          <button id="startQuizBtn" class="btn btn-primary" style="min-width:190px">Начать тренировку</button>
+        </div>
+        <div id="setupMsg" class="warn-msg hidden"></div>
+      </div>
+
+      <div id="quizActive" class="hidden stack">
+        <div class="card quiz-meta">
+          <div class="meta-group">
+            <span id="qCounter" class="q-counter">1 / 30</span>
+            <span id="qBadgeCat" class="pill"></span>
+            <span id="qBadgeTricky" class="pill pill-warn hidden">Ловушка ключа</span>
+          </div>
+          <div class="meta-group">
+            <span class="score-ok">✓ <span id="qRightCount">0</span></span>
+            <span class="score-err">✗ <span id="qWrongCount">0</span></span>
+            <button id="qFlagBtn" class="btn btn-sm btn-icon" title="В избранное">☆</button>
+            <button id="exitQuizBtn" class="btn btn-sm">Завершить</button>
+          </div>
+        </div>
+
+        <div class="bar-bg full"><div id="qProgressBar" class="bar-fill" style="width:0%"></div></div>
+
+        <div class="card pad">
+          <div class="q-num">Вопрос #<span id="qNum">1</span></div>
+          <h2 id="qText" class="q-text"></h2>
+          <div id="qOptions" class="opt-list"></div>
+          <div id="qExplanation" class="exp-box hidden">
+            <div id="qExpTitle" class="exp-title"></div>
+            <div id="qExpBody"></div>
+          </div>
+          <div class="nav-row">
+            <div class="kbd-hint">Клавиши: <kbd>1</kbd>–<kbd>4</kbd> ответ · <kbd>Enter</kbd>/<kbd>→</kbd> далее</div>
+            <div class="btn-row ml-auto">
+              <button id="prevQBtn" class="btn">Назад</button>
+              <button id="nextQBtn" class="btn btn-primary">Далее</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizSummary" class="card pad hidden stack">
+        <div class="sum-head">
+          <div>
+            <h2 style="margin:0;font-size:19px;">Результат сессии</h2>
+            <p id="sumSubtitle" class="subtitle"></p>
+          </div>
+          <div id="sumPct" class="sum-pct">0%</div>
+        </div>
+        <div class="grid-stats">
+          <div class="stat-box"><div class="stat-lbl">Верно</div><div id="sumRight" class="stat-num" style="color:var(--success)">0</div></div>
+          <div class="stat-box"><div class="stat-lbl">Ошибок</div><div id="sumWrong" class="stat-num" style="color:var(--error)">0</div></div>
+          <div class="stat-box"><div class="stat-lbl">Пропущено</div><div id="sumSkip" class="stat-num">0</div></div>
+        </div>
+        <div class="btn-row">
+          <button id="retryWrongBtn" class="btn btn-primary hidden">Разобрать ошибки</button>
+          <button id="newQuizBtn" class="btn">Новый тест</button>
+        </div>
+        <div id="sumReview" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section id="tab-cards" class="hidden stack">
+      <div class="card quiz-meta">
+        <div class="meta-group" style="flex:1;min-width:190px;">
+          <select id="cardCat" style="max-width:300px;min-height:38px;font-size:14px;">
+            <option value="all">Все темы (161)</option>
+            <option value="tricky">Ловушки ключа (14)</option>
+            <option value="arch">1. Архитектура и инструменты (30)</option>
+            <option value="pmba">2. PM/BA и требования (27)</option>
+            <option value="cloud">3. Cloud, Docker, DevOps, Agile (18)</option>
+            <option value="ai">4. Генеративный ИИ (19)</option>
+            <option value="sec">5. Кибербезопасность (20)</option>
+            <option value="data">6. Data Architecture (20)</option>
+            <option value="model">7. UML, DFD, ERD, процессы (27)</option>
+          </select>
+          <button id="cardShuffleBtn" class="btn btn-sm">Перемешать</button>
+        </div>
+        <div style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;">
+          Карточка <b id="cardIdx" style="color:var(--text)">1</b> / <span id="cardTotal">161</span>
+        </div>
+      </div>
+
+      <div id="flashCard" class="card flash-card">
+        <div class="flash-top">
+          <span id="cardMeta" class="pill"></span>
+          <span id="cardSideLabel" class="flash-side">Нажми, чтобы перевернуть</span>
+        </div>
+        <div id="cardFront" class="flash-body"></div>
+        <div id="cardBack" class="flash-body hidden">
+          <div class="flash-ans-lbl">Правильный ответ</div>
+          <div id="cardAnswer"></div>
+          <div id="cardHint" class="flash-hint"></div>
+        </div>
+        <div class="flash-foot">На телефоне просто тапни по карточке · на ПК <kbd>Space</kbd>, <kbd>←</kbd>/<kbd>→</kbd></div>
+      </div>
+
+      <div class="flash-nav">
+        <button id="cardPrevBtn" class="btn">← Назад</button>
+        <button id="cardFlipBtn" class="btn btn-primary">Ответ</button>
+        <button id="cardNextBtn" class="btn">Далее →</button>
+      </div>
+    </section>
+
+    <!-- BROWSE -->
+    <section id="tab-browse" class="hidden stack">
+      <div class="card pad">
+        <div class="grid-3">
+          <input id="searchInput" type="search" placeholder="Поиск: UML, SIEM, TOGAF, #75..." />
+          <select id="browseCat">
+            <option value="all">Все темы</option>
+            <option value="arch">1. Архитектура и инструменты</option>
+            <option value="pmba">2. PM/BA и требования</option>
+            <option value="cloud">3. Cloud, Docker, DevOps, Agile</option>
+            <option value="ai">4. Генеративный ИИ</option>
+            <option value="sec">5. Кибербезопасность</option>
+            <option value="data">6. Data Architecture и DataOps</option>
+            <option value="model">7. UML, DFD, ERD и процессы</option>
+          </select>
+          <select id="browseFilter">
+            <option value="all">Любой статус</option>
+            <option value="tricky">Только ловушки ключа</option>
+            <option value="wrong">Только ошибки</option>
+            <option value="flagged">Только избранные (★)</option>
+            <option value="unseen">Ещё не решённые</option>
+          </select>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);padding:0 4px;">Найдено вопросов: <b id="browseCount" style="color:var(--text)">161</b></div>
+      <div id="browseList" class="stack"></div>
+    </section>
+
+    <!-- CHEATSHEET -->
+    <section id="tab-cheatsheet" class="hidden stack">
+      <div class="grid-2">
+        <div class="card cheat-card">
+          <h3>UML, DFD, ERD и 3NF</h3>
+          <ul>
+            <li><strong>Sequence diagram</strong> — порядок взаимодействий компонентов во времени (Q7, Q128).</li>
+            <li><strong>Class diagram</strong> — сущности, атрибуты и связи (Q129).</li>
+            <li><strong>Activity diagram</strong> — поток действий / шагов (Q130).</li>
+            <li><strong>State diagram</strong> — состояния и переходы по событиям (Q116).</li>
+            <li><strong>DFD Process / External Entity</strong> — вычисления = Process (Q124); внешний отдел = External Entity (Q125).</li>
+            <li><strong>ERD many-to-many</strong> — отдельная таблица <code>Enrollment</code> с <code>EnrollmentDate</code> (Q126).</li>
+            <li><strong>3NF</strong> — вынести <code>TrainerName</code> в таблицу <code>Training</code> (Q127).</li>
+          </ul>
+        </div>
+        <div class="card cheat-card">
+          <h3>Кибербезопасность: пары</h3>
+          <ul>
+            <li><strong>SIEM + XDR</strong> — threat hunting и IoCs (Q71).</li>
+            <li><strong>SOAR</strong> — управление Incident Response и кейсами (Q72, Q85).</li>
+            <li><strong>SASE</strong> — сеть + безопасность из облака на edge (Q76).</li>
+            <li><strong>QSC</strong> — защита от квантовых угроз (Q74).</li>
+            <li><strong>PAM</strong> — защита привилегированных аккаунтов (Q82).</li>
+            <li><strong>Workforce IM</strong> — идентификация сотрудников (Q68).</li>
+            <li><strong>Separation of Duties</strong> — нет единой точки контроля (Q77).</li>
+            <li><strong>Availability (CIA)</strong> — сбой железа → fail-safe, бэкапы, DR (Q78).</li>
+          </ul>
+        </div>
+        <div class="card cheat-card">
+          <h3>PM / BA, стейкхолдеры и требования</h3>
+          <ul>
+            <li><strong>Project Charter</strong> — формальная авторизация проекта (Q11).</li>
+            <li><strong>Stakeholder Register</strong> — список стейкхолдеров + версия/дата (Q12, Q147).</li>
+            <li><strong>Salience Model</strong> — Dominant = Power+Legitimacy (Q28); Definitive = Power+Legitimacy+Urgency (Q148).</li>
+            <li><strong>BABOK® шаг 1</strong> — Prepare (стейкхолдеры, методы, цели) (Q141).</li>
+            <li><strong>RACI</strong> — Responsible, Accountable, Consulted, Informed (Q146).</li>
+            <li><strong>Functional vs Non-functional</strong> — что делает vs как работает (5 сек) (Q15, Q139, Q140).</li>
+            <li><strong>Break-even</strong> = Upfront / Annual Savings = $20k / $10k = 2 года (Q24).</li>
+          </ul>
+        </div>
+        <div class="card cheat-card">
+          <h3>Cloud, DevOps, ИИ и процессы</h3>
+          <ul>
+            <li><strong>Microservices</strong> — масштаб и независимый деплой (Q37); <strong>API Gateway</strong> = reverse proxy (Q41).</li>
+            <li><strong>Docker</strong> — image = read-only шаблон (Q43); архитектура client-server (Q44).</li>
+            <li><strong>TDD</strong> — тесты до кода (Q46); <strong>Kanban</strong> — видимость потока + WIP limit (Q34).</li>
+            <li><strong>GenAI правило</strong> — сначала выделить процессы/проверить заметки, потом промптить, потом ревью (Q52, Q60, Q62, Q64, Q66).</li>
+            <li><strong>SIPOC</strong> — Suppliers, Inputs, Processes, Outputs, Customers; минус — нет деталей шагов/решений (Q153, Q159, Q160).</li>
+            <li><strong>Swimlanes</strong> — handoffs и ответственность (Q154).</li>
+            <li><strong>Narratives</strong> — прослеживаемость и операционные детали (Q157, Q158).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card tricky-box">
+        <h3>14 ловушечных / спорных ключей из PDF</h3>
+        <div id="trickySummaryList" class="grid-2"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CATS = {
+      arch: "Архитектура и инструменты",
+      pmba: "PM/BA и требования",
+      cloud: "Cloud / Docker / DevOps / Agile",
+      ai: "Генеративный ИИ",
+      sec: "Кибербезопасность",
+      data: "Data Architecture / DataOps",
+      model: "UML, DFD, ERD и процессы"
+    };
+
+    // Each item: { id, cat, q, opts: [...], ans: 0..3, ru: "...", tricky?: true }
+    const BANK = [
+      // Page 1
+      {id:1,cat:"arch",q:"In a new IT project, the team is facing issues with integrating various software components. How should the systems architect address this problem?",opts:["Delegate the problem to the project manager for resolution","Analyze the current integration architecture and suggest improvements","Direct the team to come up with a solution","Focus on coding new components to replace the existing ones"],ans:1,ru:"Задача системного архитектора — проанализировать текущую архитектуру интеграции и предложить улучшения, а не делегировать или переписывать всё с нуля."},
+      {id:2,cat:"arch",q:"A large enterprise is considering promoting an internal candidate to a systems architect position. Which of the following factors should they prioritize in their decision-making process?",opts:["The candidate's proficiency in using the latest graphic design software","The candidate's ability to manage the company's marketing strategies","The candidate's ability to work independently without any supervision","The candidate's experience in leading large-scale IT projects"],ans:3,ru:"Приоритет при повышении до системного архитектора — опыт руководства крупными ИТ-проектами."},
+      {id:3,cat:"arch",tricky:true,q:"You are an entry-level systems architect looking to advance your career. Which of the following strategies would best help you achieve a senior architecture role?",opts:["Pursuing industry certifications relevant to systems architecture","Prioritizing frequent job changes over building depth in architectural practices","Specializing deeply in a single architecture framework with minimal focus on other technologies","Gaining strong project delivery experience and trusting that promotions will naturally follow over time"],ans:0,ru:"Ловушка ключа: тест выбирает именно получение профильных сертификаций (certifications), а не пассивное ожидание повышения за опыт."},
+      {id:4,cat:"arch",q:'A company is designing a new software application to process customer orders. Which of the following components would be classified as the "input" in this system?',opts:["The software application processing the orders","The report generated after processing orders","The database storing completed orders","Customer order details entered by the sales team"],ans:3,ru:"Вход (input) — данные, поступающие в систему: детали заказа, введённые отделом продаж."},
+      {id:5,cat:"arch",q:"A company is considering implementing a new information system to manage its inventory. They are debating between a closed system and an open system, and finally decide on a closed system. Which of the following scenarios best illustrates the use of a closed system for its inventory management?",opts:["The system uses predictive analytics to adjust inventory levels based on market trends.","The system integrates with suppliers' databases to automatically update inventory levels based on incoming shipments.","The system operates independently without external data inputs, using only internal data to manage inventory levels.","The system allows customers to check inventory levels and place orders directly through a web portal."],ans:2,ru:"Закрытая система (closed system) работает изолированно без внешних входов, используя только внутренние данные."},
+      // Page 2
+      {id:6,cat:"arch",q:"An e-commerce platform struggles with slow page loading times during promotional sales events. The tech team decides to review the server's load distribution. What system issue are they likely investigating?",opts:["Technical problems","Process inefficiencies","Data issues","User dissatisfaction"],ans:0,ru:"Медленная загрузка страниц и распределение нагрузки серверов — технические проблемы."},
+      {id:7,cat:"model",q:"A software development team is tasked with designing a new system for a client. They decide to use UML to represent the system's structure and behavior. Which of the following UML diagrams should they use to effectively model the interactions between different system components?",opts:["Class diagram","Sequence diagram","Use case diagram","State transition diagram"],ans:1,ru:"Взаимодействия между компонентами системы показывает Sequence diagram (диаграмма последовательности)."},
+      {id:8,cat:"arch",q:"A bank is designing a system to handle customer loan applications. They want a functionality that can be deployed independently, reused by different applications (such as the loan portal, mobile app, and credit-check system), and accessed over a network using a communication protocol. Which approach should the bank use?",opts:["Package the loan processing logic as a reusable component inside the loan portal","Store customer credit details in an object managed by the main banking application","Provide the loan processing logic as a separate unit that other applications can call over a communication protocol","Add a controller that directs loan requests from the portal to the database and back"],ans:2,ru:"Описание сервисно-ориентированного/микросервисного подхода: отдельный независимо развёртываемый модуль, вызываемый по сети через протокол."},
+      {id:9,cat:"arch",q:"In a scenario where you need to document the architecture of a new system, which tool would you implement to ensure detailed and clear documentation?",opts:["Confluence","Dropbox","PowerPoint","Zoom"],ans:0,ru:"Confluence — стандартный инструмент для подробной и структурированной технической документации."},
+      // Page 3
+      {id:10,cat:"arch",tricky:true,q:"A data analyst is tasked with preparing a report that involves identifying patterns and trends in a large dataset. Which category of data analysis tools should they focus on to achieve this task effectively?",opts:["Database management tools","Data visualization tools","Data cleaning tools","Statistical analysis tools"],ans:3,ru:"Ловушка ключа: поиск паттернов и трендов в больших данных — это Statistical analysis tools (не visualization)."},
+      {id:11,cat:"pmba",q:"During project initiation, what is the primary purpose of a Project Charter?",opts:["To list all technical requirements in detail","To provide a detailed timeline and sprint breakdown","To formally authorize the project and define its high-level purpose","To assign tasks to each team member"],ans:2,ru:"Project Charter (устав проекта) формально авторизует проект и фиксирует его высокоуровневую цель."},
+      {id:12,cat:"pmba",q:"Which document helps identify individuals or groups that can influence or be affected by a project?",opts:["Communication Plan","Requirements Specification","Project Charter","Stakeholder Register"],ans:3,ru:"Stakeholder Register (реестр заинтересованных сторон) содержит перечень лиц/групп, влияющих на проект или зависимых от него."},
+      {id:13,cat:"pmba",q:"What is the primary purpose of a Stakeholder Engagement Plan?",opts:["To track budget and spending","To define how and when you will communicate with stakeholders to meet their needs","To assign roles within the project team","To document detailed technical requirements"],ans:1,ru:"План вовлечения стейкхолдеров описывает, как и когда с ними взаимодействовать для удовлетворения их потребностей."},
+      {id:14,cat:"pmba",q:"During requirements gathering, which technique is best suited for uncovering hidden needs and constraints?",opts:["Asking only senior management for input","Sending a short survey","Conducting stakeholder interviews","Reviewing old project documents only"],ans:2,ru:"Интервью со стейкхолдерами лучше всего выявляют скрытые потребности и ограничения."},
+      // Page 4
+      {id:15,cat:"pmba",q:"Which type of requirement describes how a system should perform rather than what it should do?",opts:["Regulatory requirement","Business requirement","Functional requirement","Non-functional requirement"],ans:3,ru:"Non-functional requirement (нефункциональное требование) описывает КАК система должна работать (производительность, безопасность и т.д.)."},
+      {id:16,cat:"pmba",q:"What is the main outcome of effective stakeholder analysis?",opts:["Understanding stakeholder influence, expectations, and communication needs","A budget request for resources","A completed Gantt chart","A prioritized list of system features"],ans:0,ru:"Итог анализа стейкхолдеров — понимание их влияния, ожиданий и потребностей в коммуникации."},
+      {id:17,cat:"pmba",q:'During the Requirements Gathering Lab, what is the main role of a "Requirements Prioritization" table?',opts:["To assign stakeholders to communication channels","To map risks to mitigation strategies","To track system defects","To evaluate which requirements deliver the highest value and must be implemented first"],ans:3,ru:"Приоритизация нужна, чтобы определить требования с максимальной ценностью, реализуемые в первую очередь."},
+      {id:18,cat:"arch",q:"A retail company uses local servers to store sensitive customer data but relies on cloud analytics to track purchasing trends. What type of IT solution are they using?",opts:["Cloud-only solution","Software solution","Hardware solution","Hybrid solution"],ans:3,ru:"Сочетание локальных серверов (on-prem) и облачной аналитики = Hybrid solution."},
+      {id:19,cat:"arch",q:"A company is considering a new CRM system. The proposal includes $10,000 for software licenses, $5,000 for hardware, and $15,000 for implementation. What type of cost is this describing?",opts:["Ongoing costs","Net present value","Revenue gains","Upfront costs"],ans:3,ru:"Разовые стартовые вложения (лицензии, железо, внедрение) — Upfront costs."},
+      // Page 5
+      {id:20,cat:"arch",q:"A company selects a new ERP system, but employees struggle to use it due to its complex interface and lack of training. What type of risk does this scenario illustrate?",opts:["Budget overrun","Security breach","User adoption failure","Technical failure"],ans:2,ru:"Трудности сотрудников из-за интерфейса и нехватки обучения — риск непринятия системы (User adoption failure)."},
+      {id:21,cat:"arch",q:"A hospital adopts a new patient management system but later discovers it doesn't meet HIPAA data protection standards. What type of risk does this represent?",opts:["Technical risk","Human risk","Security and compliance risk","Vendor risk"],ans:2,ru:"Несоответствие стандартам HIPAA — Security and compliance risk."},
+      {id:22,cat:"arch",q:"A logistics company compares three routing software options. They give 40% weight to integration and 20% to cost, based on the need to connect with existing tracking systems. What does this weighting reflect?",opts:["Prioritization based on vendor popularity","Preference for the cheapest solution","Alignment of evaluation criteria with business needs","Equal prioritization of all criteria"],ans:2,ru:"Вес 40% на интеграцию и 20% на цену отражает привязку критериев к бизнес-потребностям."},
+      {id:23,cat:"arch",q:"A company is using a scoring matrix to evaluate CRM platforms. After assigning weights and calculating scores, one platform ranks highest. What should they do next?",opts:["Review the ranked results with stakeholders","Immediately implement the highest scoring solution","Reassign all weights to cost to find the cheapest option","Discard all other alternatives permanently"],ans:0,ru:"После расчёта оценок в скоринг-матрице нужно обсудить ранжированные результаты со стейкхолдерами."},
+      {id:24,cat:"arch",q:"A company is considering a new HR software system with an upfront cost of $20,000 and expected annual savings of $10,000 in reduced manual processing. What is the break-even point for this investment?",opts:["2 years","3 years","6 months","1 year"],ans:0,ru:"Break-even = Upfront / Annual Savings = $20,000 / $10,000 = 2 года."},
+      // Page 6
+      {id:25,cat:"pmba",q:"Which of the following best reflects how the Project Manager (PM) and Business Analyst (BA) work together to ensure project success?",opts:["The PM determines system functionality and the BA manages budgets and procurement.","The BA directs the development team and the PM performs stakeholder analysis.","The PM focuses on managing project delivery and the BA ensures business needs and requirements are fully met.","The PM and BA share the same responsibilities and often duplicate efforts."],ans:2,ru:"PM отвечает за доставку проекта (сроки/бюджет/ресурсы), BA — за бизнес-потребности и требования."},
+      {id:26,cat:"pmba",q:"At the initiation stage of a predictive project, what is a primary contribution of the Business Analyst (BA)?",opts:["The BA finalizes lessons learned and archives all documentation.","The BA authorizes project funding and issues the project charter.","The BA develops the detailed work schedule and assigns technical resources.","The BA identifies business problems, opportunities, and high-level requirements to confirm project alignment with strategy."],ans:3,ru:"На инициации BA выявляет бизнес-проблемы, возможности и высокоуровневые требования."},
+      {id:27,cat:"pmba",q:"During the Planning process group, how might a non-project manager actively participate?",opts:["By authorizing final deliverable acceptance.","By closing vendor contracts and releasing project resources.","By approving the project charter and assigning funding sources.","By contributing subject-matter expertise, defining requirements, or leading portions of the Work Breakdown Structure (WBS)."],ans:3,ru:"Не-PM участвует через предметную экспертизу, определение требований и часть WBS."},
+      {id:28,cat:"pmba",q:"In the Salience Model, which type of stakeholder combines power and legitimacy but lacks urgency, often influencing direction without requiring immediate action?",opts:["Dominant Stakeholder","Dependent Stakeholder","Definitive Stakeholder","Dormant Stakeholder"],ans:0,ru:"Salience Model: Power + Legitimacy (без Urgency) = Dominant Stakeholder."},
+      {id:29,cat:"pmba",q:"Why is it important to continuously monitor and update a Stakeholder Engagement Plan during project execution?",opts:["Because the plan automatically updates through the communications system.","Because stakeholder priorities, influence, and expectations can shift as the project evolves.","Because once stakeholders are engaged, their needs remain constant.","Because the plan must be re-approved by the sponsor every month."],ans:1,ru:"Приоритеты, влияние и ожидания стейкхолдеров меняются по ходу проекта."},
+      // Page 7
+      {id:30,cat:"pmba",q:"Which interpersonal skill best supports collaboration and trust-building during the Executing process group?",opts:["Active listening","Budget reconciliation","Change request approval","Procurement analysis"],ans:0,ru:"Активное слушание (Active listening) — межличностный навык для доверия и командной работы."},
+      {id:31,cat:"ai",q:"How can Generative AI support Business Analysts and Project Managers during stakeholder interviews?",opts:["By analyzing stakeholder responses in real time to identify patterns, gaps, and emerging requirements.","By approving all requirements automatically once interviews conclude.","By assigning roles and responsibilities to each participant.","By finalizing the communications plan for the next phase."],ans:0,ru:"ГенИИ анализирует ответы в реальном времени, помогая видеть паттерны, пробелы и новые требования."},
+      {id:32,cat:"ai",q:"What is a key benefit of integrating AI during the documentation phase of requirements elicitation?",opts:["It helps organize raw stakeholder input into structured categories and detects missing information.","It replaces the need for stakeholder validation sessions.","It automatically assigns budget estimates to each requirement.","It eliminates the need for manual data entry or oversight."],ans:0,ru:"ИИ структурирует сырой ввод стейкхолдеров и находит недостающую информацию (но не заменяет валидацию)."},
+      {id:33,cat:"ai",q:"Which of the following represents a key ethical risk when applying Generative AI in project management?",opts:["Using stakeholder data without explicit consent or proper data security measures.","Allowing all project team members unrestricted AI access.","Limiting project documentation to AI-generated outputs only.","Automating all stakeholder communication through AI chatbots."],ans:0,ru:"Главный этический риск — использование данных стейкхолдеров без согласия и надлежащей защиты."},
+      {id:34,cat:"cloud",q:"How does a Kanban Board enhance team collaboration and efficiency during project execution?",opts:["By making workflow progress visible, limiting work in progress, and encouraging continuous improvement.","By displaying start and finish dates for every project activity.","By tracking milestones and summarizing only key accomplishments.","By assigning cost categories and managing project budgets."],ans:0,ru:"Три столпа Kanban: визуализация потока, ограничение WIP (work in progress), непрерывное улучшение."},
+      // Page 8
+      {id:35,cat:"cloud",q:"Which of the following best describes cloud computing?",opts:["A programming language used for building web applications","A technology that allows you to store data only on local servers","A method of physically transporting data between computers","The on-demand availability of computing resources over the internet"],ans:3,ru:"Облачные вычисления — предоставление вычислительных ресурсов по требованию (on-demand) через интернет."},
+      {id:36,cat:"cloud",q:"What is a key characteristic of cloud-native applications?",opts:["They restrict the use of containerization or microservices.","They require manual updates and deployments.","They run only on physical servers.","They are designed to be scalable, resilient, and deployable in cloud environments."],ans:3,ru:"Cloud-native приложения изначально масштабируемые, отказоустойчивые и предназначены для облака."},
+      {id:37,cat:"cloud",q:"Which architecture is the best suited for high scalability and independent deployment?",opts:["Microservices","Monolithic","SOA","IoT"],ans:0,ru:"Микросервисы — лучший выбор для высокой масштабируемости и независимого развёртывания."},
+      {id:38,cat:"cloud",q:"Which of the following allows monolithic architecture for software development?",opts:["Decentralized development benefiting independent teams","Easy and independent scaling of different components","Component-wise resilience","Simplified testing and debugging by having a single, unified codebase"],ans:3,ru:"Преимущество монолита — единая кодовая база, упрощающая тестирование и отладку."},
+      {id:39,cat:"cloud",q:"In the context of Microservices architecture, what does the Single Page Application (SPA) pattern typically refer to?",opts:["A back-end service that consolidates multiple microservices into a single unified API for the front end","A front-end application that communicates directly with individual microservices through REST APIs","A microservice pattern where the entire application is packaged into a single monolithic service for simplicity","A microservice that manages the database interactions for the entire application"],ans:1,ru:"SPA — фронтенд-приложение, обращающееся к микросервисам через REST API."},
+      // Page 9
+      {id:40,cat:"cloud",q:"Which one of the following principles is essential to RESTful API design?",opts:["REST APIs always return data in XML format, regardless of the request.","REST APIs are only designed to store data at rest.","REST APIs require a fixed server for processing every request.","REST APIs use HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources."],ans:3,ru:"Базовый принцип REST — использование HTTP-методов (GET, POST, PUT, DELETE) для операций над ресурсами."},
+      {id:41,cat:"cloud",tricky:true,q:"Which of the following is the primary function of an API Gateway in a microservices architecture?",opts:["Store and cache data from different microservices to improve performance","Act as a reverse proxy that routes incoming client requests to the appropriate microservices","Handle the authentication","Manage the database and persistence layer for all microservices"],ans:1,ru:"Ловушка ключа: основная функция API Gateway — reverse proxy и маршрутизация запросов к нужным микросервисам (а не просто authentication)."},
+      {id:42,cat:"cloud",q:"Which of the following parameters containers offer in modern software development and deployment?",opts:["Containers require a centralized database for every application","Allow for portability","Eliminate the need for any operating system and hardware configurations","Cache layer for performance"],ans:1,ru:"Ключевое преимущество контейнеров — переносимость (portability) между средами."},
+      {id:43,cat:"cloud",q:"Which of the following defines a Docker image?",opts:["A persistent storage mechanism in Docker","A mechanism for isolated container communication","A runnable instance of an image","A read-only template with instructions for creating a Docker container"],ans:3,ru:"Docker image — неизменяемый (read-only) шаблон с инструкциями для создания контейнера."},
+      {id:44,cat:"cloud",q:"Which of the following best describes the architecture of Docker?",opts:["Docker architecture uses a distributed network of nodes where containers can only run on the same machine.","Docker architecture relies on a monolithic process for building, running, and managing containers.","Docker architecture consists of a client-server model, with a Docker client interacting with a Docker daemon to manage containers.","Docker architecture only requires a Docker daemon to function, with no need for a client or user interface."],ans:2,ru:"Архитектура Docker — клиент-серверная: Docker client общается с Docker daemon."},
+      // Page 10
+      {id:45,cat:"cloud",q:"Which of the following is the primary function of implementing DevOps in a software development lifecycle?",opts:["Reduces the need for collaboration between development and operations teams","Ensures that teams always work on new features","Speeds up the development process by automating repetitive tasks and improving team collaboration","Eliminates the need for testing"],ans:2,ru:"DevOps ускоряет поставку за счёт автоматизации рутинных задач и улучшения взаимодействия команд."},
+      {id:46,cat:"cloud",q:"Which of the following is the primary goal of Test-Driven Development (TDD)?",opts:["To avoid writing tests for small, simple functions, focusing only on the larger components of the application","To write tests before writing the actual code, ensuring the code meets specific requirements from the start","To write tests only after the code is complete, ensuring that the code works as expected","To delay testing until the final stages of development, allowing for a quicker initial development process"],ans:1,ru:"TDD: сначала пишутся тесты, потом код, чтобы сразу выполнять требования."},
+      {id:47,cat:"cloud",q:"Which of the following is the primary function of DevOps?",opts:["It promotes building a culture of shared responsibility, transparency, and faster feedback to the foundation of every high-performing DevOps team.","Promotes strict separation between development and operations teams to ensure specialized roles.","Focuses only on automating deployment processes and neglects collaboration between teams.","Enforces that all software projects should follow a waterfall development approach."],ans:0,ru:"Культура DevOps: общая ответственность, прозрачность и быстрая обратная связь."},
+      {id:48,cat:"cloud",q:"Which of the following is the impact of functional silos?",opts:["Better automation by isolating teams into specialized tasks","No effect because each team works independently on their tasks","Improved collaboration between development, operations, and testing teams","Hindered communication and collaboration between teams"],ans:3,ru:"Функциональные «колодцы» (silos) ухудшают коммуникацию и сотрудничество между командами."},
+      // Page 11
+      {id:49,cat:"cloud",q:"Which of the following statements is a core value from the Agile Manifesto?",opts:["Processes and tools are more important than individuals and interactions.","Customer collaboration is more important than contract negotiation.","Following a plan is more important than responding to change.","Comprehensive documentation is more important than working software."],ans:1,ru:"Ценность Agile Manifesto: сотрудничество с заказчиком важнее согласования контракта."},
+      {id:50,cat:"cloud",q:"Which of the following best describes the purpose of a user story in Agile development?",opts:["A user story is a high-level project plan used for setting deadlines and project milestones.","A user story defines a detailed technical specification for developers to follow.","A user story describes a specific feature from the perspective of an end user, focusing on the value delivered.","A user story is a description of the system's architecture and design decisions."],ans:2,ru:"User story описывает функцию с позиции конечного пользователя с акцентом на ценность."},
+      {id:51,cat:"cloud",q:"Which of the following best describes the product backlog in Agile development?",opts:["A list of all the tasks completed during the development process for tracking purposes","A detailed and fixed list of features and requirements that will be delivered in the final product","An entire project plan, including deadlines, milestones, and resource allocation","A prioritized list of features, enhancements, and bug fixes that need to be worked on in future iterations"],ans:3,ru:"Product backlog — приоритизированный список фич, улучшений и багов для будущих итераций."},
+      {id:52,cat:"ai",q:"Emma is a business analyst who needs to convert unstructured meeting notes into a BPM diagram using generative AI. What should Emma do first?",opts:["Translate the notes into user stories first","Identify key processes and entities in the notes","Use generative AI to automate all customer service tasks, eliminating the need for a workflow","Directly input the notes into a BPMN tool"],ans:1,ru:"Правило GenAI: сначала выделить ключевые процессы и сущности в заметках."},
+      {id:53,cat:"ai",q:"Alex is a systems architect at a tech company and needs to integrate generative AI with business analysis platforms such as Jira and Power BI to improve deliverable quality and efficiency. Which of the following is the best approach for Alex to achieve this integration?",opts:["Develop a custom software solution from scratch to handle the integration","Manually export and import data between the platforms on a regular basis","Install additional plugins that might not be compatible with current systems","Utilize APIs provided by the platforms to connect and automate data flow"],ans:3,ru:"Лучший способ интеграции с Jira и Power BI — использовать штатные API платформ."},
+      // Page 12
+      {id:54,cat:"ai",q:"As a business analyst, how can David use generative AI to improve the efficiency of documenting user stories from unstructured inputs?",opts:["Use AI to replace stakeholder interviews","Use AI to automate the conversion of inputs into structured formats","Use AI to generate documentation without context","Depend on AI to make decisions without human oversight"],ans:1,ru:"ИИ автоматизирует преобразование неструктурированных данных в структурированный формат."},
+      {id:55,cat:"ai",q:"Nina is a business analyst at a tech company and needs to integrate generative AI with Jira to improve deliverable quality. Which of the following actions should Nina take to ensure a successful integration?",opts:["Develop a separate AI tool independent of Jira for task management","Use AI to replace Jira's core functionalities with automated processes","Configure the AI to automatically generate reports based on Jira data","Integrate AI to send automated notifications for every task update in Jira"],ans:2,ru:"Эффективное применение ИИ в Jira — автогенерация отчётов на основе данных Jira."},
+      {id:56,cat:"ai",q:"Olivia is a systems architect tasked with improving business processes using generative AI. How should Olivia apply prompt engineering to gather accurate business requirements?",opts:["Ignore AI tools and rely solely on manual processes.","Use AI to generate user stories from unstructured data","Directly input data into dashboards without analysis","Use AI to generate random outputs for brainstorming"],ans:1,ru:"Промпт-инжиниринг помогает генерировать user stories из неструктурированных данных."},
+      {id:57,cat:"ai",q:"Liam, a systems analyst, needs to gather business requirements from unstructured data using generative AI. Which approach should Liam apply?",opts:["Use manual transcription of data","Use prompt engineering to extract key information","Create BPMN diagrams","Generate random user stories"],ans:1,ru:"Использовать prompt engineering для извлечения ключевой информации."},
+      {id:58,cat:"ai",q:"Leah is a business analyst at a tech company and needs to apply her knowledge of AI to improve the documentation process. How can Leah use generative AI to efficiently convert unstructured inputs into structured business analysis outputs?",opts:["Use generative AI to create complete BPMN diagrams without any human intervention","Use generative AI to summarize stakeholder feedback into a single executive brief without considering the context.","Utilize generative AI to directly input unstructured data into business analysis platforms, such as Jira, without any preprocessing.","Use generative AI tools to automatically generate user stories and acceptance criteria from raw meeting notes."],ans:3,ru:"Автоматическая генерация user stories и acceptance criteria из черновых заметок встреч."},
+      // Page 13
+      {id:59,cat:"ai",q:"Ravi is a business analyst at TechCorp and needs to improve the efficiency of the current customer service workflow using generative AI. Which approach should Ravi take to effectively achieve this?",opts:["Use generative AI to create a BPMN diagram that highlights inefficiencies and suggests improvements.","Use AI-generated user stories to identify workflow issues.","Use generative AI to automate all customer service tasks, eliminating the need for a workflow.","Implement AI-generated dashboards to monitor customer service metrics in real-time."],ans:0,ru:"Для оптимизации workflow — создать с помощью ИИ BPMN-диаграмму, подсвечивающую узкие места."},
+      {id:60,cat:"ai",q:"Ethan is a business analyst at a tech company. He needs to use generative AI to convert unstructured meeting notes into structured documentation, such as user stories and acceptance criteria. Which approach should Ethan take to ensure the accuracy and relevance of the documentation?",opts:["Use generative AI to automatically execute business processes","Manually review the notes and then use generative AI to generate documentation based on identified key points","Use a generative AI tool to directly convert the notes into documentation without any additional input","Use generative AI to generate multiple versions of the documentation and choose the best one"],ans:1,ru:"Human-in-the-loop: сначала вручную просмотреть заметки и выделить ключевые пункты, затем генерировать документацию."},
+      {id:61,cat:"ai",q:"Ava is a Systems Architect tasked with improving the efficiency of business processes. How can she apply generative AI to generate BPMN diagrams from unstructured inputs?",opts:["Use generative AI to automatically execute business processes.","Use prompt engineering to convert text inputs into structured BPMN diagrams.","Create BPMN diagrams by analyzing existing workflows manually.","By integrating with CRM systems."],ans:1,ru:"Использовать prompt engineering для перевода текста в структурированные BPMN-диаграммы."},
+      {id:62,cat:"ai",q:"Jamie, a systems analyst, receives messy meeting notes about a customer onboarding process. They want to use AI to transform the notes into a clear BPMN model that accurately reflects the workflow. What should Jamie do first to prepare the notes so generative AI can create an accurate BPMN diagram?",opts:["Identify key activities, stakeholders, and decision points before prompting AI to generate the diagram.","Rewrite all notes manually into a spreadsheet before asking AI to model the workflow.","Upload the raw meeting notes directly into the BPMN tool without needing to review them.","Generate multiple diagrams using AI and select the one that looks visually best without validating logic."],ans:0,ru:"Сначала выделить ключевые действия, стейкхолдеров и точки решений, затем промптить ИИ."},
+      // Page 14
+      {id:63,cat:"ai",q:"Amir, a solutions architect, needs to evaluate an existing claims-processing workflow and wants to use AI to improve efficiency. How should Amir use generative AI to identify workflow bottlenecks and optimization opportunities?",opts:["Ask AI to redesign the workflow, which eliminates the need for reviewing the current process.","Focus solely on AI-generated dashboards instead of analyzing complicated workflow logic.","Remove manual review steps to avoid bias before using generative AI to analyze efficiency.","Provide the workflow description and ask AI to analyze inefficiencies and suggest improvements."],ans:3,ru:"Передать ИИ описание текущего workflow и попросить найти неэффективности и предложить улучшения."},
+      {id:64,cat:"ai",q:"Rosa, a systems architect, used AI to generate user stories from stakeholder input. She now wants to ensure the stories are clear, actionable, and aligned with real needs. What is the best way for Rosa to use generative AI to refine and validate the user stories?",opts:["Ask generative AI to expand the user stories to include more detail, as adding additional detail will improve accuracy.","Generate alternative versions of the stories in AI and select the version that appears the most detailed.","Review the AI-generated stories and refine them with AI assistance while validating context and accuracy.","Focus primarily on clarity and formatting since AI has already interpreted stakeholder needs."],ans:2,ru:"Проверить сгенерированные истории, доработать их с помощью ИИ, валидируя контекст и точность."},
+      {id:65,cat:"ai",tricky:true,q:"Tariq, an IT systems architect, needs to communicate a complex system upgrade plan to executives and engineering teams. How should Tariq use generative AI to tailor the communication effectively for each group?",opts:["Create one summary with mixed technical and business language so it applies broadly across audiences.","Ask AI to generate separate summaries tailored to each audience's level of technical expertise and information needs.","Use AI to generate visual dashboards and rely on follow-up conversations to clarify details later.","Start with an executive-level summary and add technical appendices created with AI for engineering teams to review as needed."],ans:1,ru:"Ловушка ключа: нужны отдельные саммари под каждую аудиторию (не одно общее с техническим приложением)."},
+      {id:66,cat:"ai",q:"Lena, a systems analyst, needs to evaluate a new feature before deployment and wants to use AI to generate test cases based on the documented requirements. What is the best way for Lena to use AI to support test case development?",opts:["Begin by testing edge cases and then request AI-generated tests to confirm broader system behavior.","Ask AI to generate user-focused test scenarios first, and then add technical validation steps manually.","Use AI to generate test cases from the requirements, then review and refine them to ensure completeness and accuracy.","Use AI to summarize requirements and derive manual test scripts from the summary instead of direct requirement analysis."],ans:2,ru:"Сгенерировать тест-кейсы из требований с помощью ИИ, затем проверить и доработать для полноты и точности."},
+      // Page 15
+      {id:67,cat:"sec",q:"What is the main drawback of implementing overly complex security measures?",opts:["They pose a difficulty in implementation","They can complicate the process for legitimate users, leading to circumvention","Dividing the network into macro and micro pieces","Dividing the network into two large segments"],ans:1,ru:"Слишком сложная защита мешает легитимным пользователям, и они начинают её обходить (circumvention)."},
+      {id:68,cat:"sec",q:'Which of the following best describes the focus of "workforce identity management"?',opts:["Managing employee identities within an organization","Managing corporate asset identities","Managing customer identities","Managing external partner identities"],ans:0,ru:"Workforce = сотрудники компании (Customer IM было бы для клиентов)."},
+      {id:69,cat:"sec",tricky:true,q:"An e-commerce organization wants to define a Bring Your Own Device (BYOD) program. What is the most important factor that should be considered?",opts:["Consent","Software requirements","Monitoring","Remote wipe"],ans:0,ru:"Ловушка ключа: в программе BYOD самый важный фактор по тесту — Consent (согласие сотрудника)."},
+      {id:70,cat:"sec",q:'What is the definition of "micro-segmentation"?',opts:["Dividing the network into macro and micro parts","Separating the network into two large segments","Organizing a network into large zones","Creating multiple small zones within a network"],ans:3,ru:"Микросегментация — создание множества небольших изолированных зон внутри сети."},
+      {id:71,cat:"sec",q:"A cybersecurity analyst needs to perform threat hunting to identify indicators of compromise. What tools can analyst use for threat hunting activities?",opts:["Security Information and Event Management (SIEM) and Extended Detection and Response (XDR) tools","Traffic analysis tools","Multi-Factor Authentication (MFA) tools","Sandbox environments"],ans:0,ru:"Для threat hunting и поиска IoCs используются SIEM и XDR."},
+      // Page 16
+      {id:72,cat:"sec",q:"Identify the IT solution that can be used to manage Incident Responses (IR).",opts:["Security Orchestration, Automation, and Response (SOAR)","Endpoint Detection and Response (EDR)","Security Information and Event Management (SIEM)","Security Operations Center (SOC)"],ans:0,ru:"Запомни связку: Incident Response (IR) -> SOAR."},
+      {id:73,cat:"sec",q:"Why is it advisable to use both source code and dynamic scanners in application security?",opts:["To identify overlapping vulnerabilities","For affordability","To identify different categories of vulnerabilities","Increased speed"],ans:2,ru:"SAST (код) и DAST (динамический) находят разные категории уязвимостей."},
+      {id:74,cat:"sec",q:"What does Quantum Space Crypto (QSC) do?",opts:["Helps keep data safe from quantum threats","Generates encryption keys","Helps manage existing keys","Generates a structure pattern for unstructured data"],ans:0,ru:"QSC (Quantum Space Crypto) защищает данные от квантовых угроз."},
+      {id:75,cat:"sec",tricky:true,q:"What are Indicators of Compromise (IoCs) in the context of cybersecurity?",opts:["Tools used by cybercriminals to breach a system","Signs that a system has been compromised","Generates a structure pattern for unstructured data","Warning signals that may indicate a potential or ongoing cyberattack"],ans:3,ru:"ОЧЕНЬ ВАЖНАЯ ЛОВУШКА КЛЮЧА! По PDF правильный ответ — «Warning signals that may indicate a potential or ongoing cyberattack», а НЕ «Signs that a system has been compromised»."},
+      {id:76,cat:"sec",q:"What is the primary purpose of Secure Access Service Edge (SASE)?",opts:["Delivering only cloud capabilities from the edge of the network","Offering only network capabilities from the edge of the network","Providing only security capabilities from the edge of the network","Delivering security and network capabilities from the cloud at the network's edge"],ans:3,ru:"SASE объединяет функции сети И безопасности, доставляемые из облака на границе сети."},
+      // Page 17
+      {id:77,cat:"sec",q:"Which of the following cybersecurity principles helps ensure that there is never a single point of control?",opts:["Principle of Least Privilege","Defense in Depth","Separation of Duties","KISS principle"],ans:2,ru:"Separation of Duties (разделение обязанностей) исключает единую точку контроля."},
+      {id:78,cat:"sec",q:"Which of the following threatens the Availability principle in the Confidentiality, Integrity, and Availability (CIA) triad, and how can it be safeguarded?",opts:["Malware infections, by implementing encryption","Phishing attacks, through implementing authentication and authorization","Data tampering, by employing controls and checksums","Hardware failure, by implementing fail-safe mechanisms, regular backups, and disaster recovery plans"],ans:3,ru:"Доступности (Availability) угрожает отказ оборудования; защита — fail-safe, бэкапы и DR-планы."},
+      {id:79,cat:"sec",q:"Which of the following is true about the cybersecurity architect role?",opts:["The architect must join the project at the implementation phase.","The architect defines the security coding practices for the engineers.","The architect must understand the system and determine what could go wrong.","The architect must always design using the security by obscurity principle."],ans:2,ru:"Архитектор безопасности обязан понимать систему и выявлять, что может пойти не так."},
+      {id:80,cat:"sec",q:"In a cyberattack, the attacker uses multiple devices to flood the victim's system. Which of the following terms best describes this type of attack?",opts:["ICMP flood","Denial of Service (DoS)","SYN flood","Distributed Denial of Service (DDoS)"],ans:3,ru:"Атака с множества устройств (multiple devices) = Distributed DoS (DDoS)."},
+      {id:81,cat:"sec",q:"What is typically the most crucial component to safeguard in data security scenarios?",opts:["Data","Source code","Firewalls","Servers where data is stored"],ans:0,ru:"Самый ценный актив для защиты в сценариях data security — сами данные (Data)."},
+      // Page 18
+      {id:82,cat:"sec",q:"The IT department of a large e-commerce organization wants to monitor and secure accounts with high levels of access to the systems. Which access control solution can help achieve this?",opts:["Role-Based Access Control (RBAC)","Privileged Access Management (PAM)","Identity and Access Management (IAM)","Multi-Factor Authentication (MFA)"],ans:1,ru:"Аккаунты с высоким уровнем доступа (high levels of access) = PAM."},
+      {id:83,cat:"sec",q:"What can chatbots potentially expose when you use them for debugging?",opts:["Infrastructure","Developer details","Intellectual property","Test cases"],ans:2,ru:"Отправка кода/данных в чат-бот при отладке грозит утечкой интеллектуальной собственности (IP)."},
+      {id:84,cat:"sec",q:"What are some possible drawbacks of utilizing chatbots for code generation?",opts:["They write code using outdated programming languages.","They require an uninterrupted internet connection.","They have the potential to introduce vulnerabilities in the code.","They may take a significant amount of time to generate code."],ans:2,ru:"Чат-боты могут внести уязвимости в генерируемый код."},
+      {id:85,cat:"sec",q:"Which of the following systems can be used to create and manage cases for an Incident Response (IR)?",opts:["Security Orchestration, Automation, and Response (SOAR)","Security Information and Event Management (SIEM)","Extended Detection and Response (XDR)","Quantum Space Crypto (QSC)"],ans:0,ru:"Создание и ведение кейсов для Incident Response — функция SOAR (повтор темы Q72)."},
+      {id:86,cat:"sec",q:"Which of the following controls dictates the hardware and software that will be allowed in the organization?",opts:["Wipe off policy","Security policy","Encryption controls","Inventory levels"],ans:1,ru:"Перечень разрешённого ПО и оборудования регламентирует Security policy."},
+      // Page 19
+      {id:87,cat:"data",tricky:true,q:"At TechNova Inc., the IT team is planning to integrate a new generative AI-powered analytics platform into its existing systems. Which of the following should be the best practice to initiate an integrated generative AI-powered analytics platform?",opts:["Develop a detailed integration communication plan","Consider the business objectives and understand the AI-driven tools for integration","Implement the integration using a phased rollout strategy","Assess the current technical, organizational, and operational readiness"],ans:1,ru:"Ловушка ключа: правильный ответ — сначала учесть бизнес-цели и понять ИИ-инструменты (а не оценка готовности)."},
+      {id:88,cat:"data",q:"At FinTech Solutions, the data team is tasked with ensuring seamless data operations as they transition to microservices architecture. What aspect should they focus on to improve data ingestion and integration?",opts:["Decentralized data ingestion","Use of a monolithic architecture","Centralized data ingestion pipelines","Single relational database for all data"],ans:0,ru:"Микросервисам соответствует децентрализованный сбор данных (Decentralized data ingestion)."},
+      {id:89,cat:"data",q:"DataOps Corp. wants to ensure that its data transformation processes are efficient and consistent. Which practice should it adopt to achieve this?",opts:["Automated CI/CD pipelines","Decentralized data storage solutions","Manual data processing workflows","Batch processing for all data types"],ans:0,ru:"Эффективность и воспроизводимость в DataOps обеспечивают автоматизированные CI/CD пайплайны."},
+      {id:90,cat:"data",q:"CloudMinds Ltd. is planning a data migration to a cloud-based infrastructure. Which of the following is a challenging step in their migration planning to ensure minimal disruption?",opts:["Implementing a single-tiered architecture","Centralizing all data in a single database","Using manual data transfer methods","Conducting pre-migration testing in staging environments"],ans:3,ru:"Ключевой сложный этап перед миграцией без сбоев — тестирование в staging-средах."},
+      {id:91,cat:"data",tricky:true,q:"TechWave Inc. is focusing on updating its legacy systems, as a part of its modernization program. Which approach should they consider to achieve this efficiently?",opts:["Centralizing data in a single-tiered architecture","Rehosting applications to the cloud with minimal changes","Using manual data entry methods","Maintaining all legacy systems as they are"],ans:1,ru:"Ловушка/термин: эффективный быстрый шаг модернизации — Rehosting (lift-and-shift) в облако с минимальными изменениями."},
+      // Page 20
+      {id:92,cat:"data",q:"A company is assigned the task of validating the efficiency of its data lifecycle management systems. What best practices should it focus on during the data processing and transformation stage?",opts:["Using manual data entry methods","Implementing robust error-handling mechanisms","Centralizing all data storage","Focusing solely on data ingestion"],ans:1,ru:"На этапе обработки и трансформации критична надёжная обработка ошибок (robust error-handling)."},
+      {id:93,cat:"data",q:"At InnovateTech, Emily leads a technology integration project. She aims to enhance operational efficiency and innovation while integrating new technologies. What should Emily focus on first to align the new technology with business goals?",opts:["Identify the drivers for integration","Allocate necessary resources","Conduct user training workshops","Begin with a pilot implementation"],ans:0,ru:"Первый шаг для выравнивания с бизнес-целями — определить драйверы интеграции (drivers for integration)."},
+      {id:94,cat:"data",q:"At DataCorp, Sarah's modernization program aims to shift from legacy systems to future-ready architectures. What should be Sarah's first step in defining a clear modernization vision?",opts:["Assess current IT systems to determine key drivers for change","Focus on infrastructure upgrades","Conduct extensive user training","Engage external vendors for technical support"],ans:0,ru:"Сначала оценить текущие ИТ-системы и определить драйверы изменений."},
+      {id:95,cat:"data",q:"At DataSolutions, Lisa is leading an ETL project to improve data quality and integration. What is a key challenge Lisa should anticipate during the transformation phase?",opts:["Managing user access and permissions","Maintaining data integrity while performing large-scale transformations","Ensuring real-time data extraction","Selecting the right data warehouse"],ans:1,ru:"Главный вызов ETL-трансформации — сохранение целостности данных (data integrity) при больших объёмах."},
+      {id:96,cat:"data",q:"During a DataOps initiative at TechFlow, Kevin aims to foster collaboration across teams. Which strategy should Kevin implement to achieve his goal?",opts:["Implement CI/CD practices for data pipelines","Focus on automating repetitive tasks","Establish shared goals, responsibilities, and communication channels","Enhance data quality testing"],ans:2,ru:"Для сотрудничества команд нужны общие цели, распределение ответственности и каналы коммуникации."},
+      // Page 21
+      {id:97,cat:"data",q:"Sarah, a data engineer at Capital Markets Inc., is responsible for ensuring the bank's data architecture supports real-time decision-making and regulatory compliance. Which key component of enterprise data architecture (EDA) should she focus on to achieve these objectives?",opts:["Data integration","Enterprise Data Architecture (EDA)","Data storage optimization","Data governance"],ans:3,ru:"За регуляторный комплаенс и качество решений отвечает Data governance."},
+      {id:98,cat:"data",q:"At DataCorp, the team is developing a new data model to enhance its data architecture. They want to ensure that the model aligns with business goals. Which type of data model should the team focus on to capture high-level business requirements without technical details?",opts:["Logical data model","Data integration model","Physical data model","Conceptual data model"],ans:3,ru:"Высокоуровневые бизнес-требования без технических деталей = Conceptual data model."},
+      {id:99,cat:"data",q:"David, a data analyst at FinServe, is tasked with creating an inventory of current systems as part of the data infrastructure assessment. Which components should he include to ensure a comprehensive evaluation?",opts:["Data governance tools and integration systems","Only processing frameworks and analytics tools","Only data sources and data pipelines","Data sources, data storage, processing frameworks"],ans:3,ru:"Полная инвентаризация инфраструктуры: источники данных, хранилища и фреймворки обработки."},
+      {id:100,cat:"data",q:"At DataInnovate, the team is tasked with selecting tools and technologies for their data architecture. Which factor should they prioritize to ensure the system can handle real-time trading and analytics efficiently?",opts:["Compatibility with existing systems","Cost-efficiency and integration with analytics tools","Data governance and security measures","Scalability and real-time capabilities"],ans:3,ru:"Для трейдинга и аналитики в реальном времени приоритет — Scalability and real-time capabilities."},
+      {id:101,cat:"data",tricky:true,q:"At TechSolutions, Mark is tasked with implementing data architecture that aligns with the company's business goals. Which phase should he focus on to ensure the architecture design addresses compliance needs?",opts:["Monitoring and optimization phase","Deployment phase","Design phase","Discovery and planning phase"],ans:2,ru:"Ловушка ключа: compliance в архитектуре прорабатывается именно в Design phase (не Discovery and planning)."},
+      // Page 22
+      {id:102,cat:"data",q:"At DataSolutions, the team is assessing the existing data infrastructure. Which key driver should they focus on to ensure the infrastructure supports real-time analytics and algorithmic trading?",opts:["Cost optimization","Regulatory compliance","Modern data systems","Operational inefficiencies"],ans:2,ru:"Ключевой драйвер для real-time аналитики и алготрейдинга — Modern data systems."},
+      {id:103,cat:"data",q:"GreenTech Solutions wants to ensure that its data systems are flexible and scalable to accommodate future growth. Which key feature of a data architecture framework would most effectively support this requirement?",opts:["Scalability and flexibility","Data governance","Cost efficiency","Data integration"],ans:0,ru:"Прямое совпадение с условием: Scalability and flexibility."},
+      {id:104,cat:"data",q:"A company is looking to enhance its data architecture by integrating AI and machine learning for real-time insights. What should be their primary focus to ensure successful implementation?",opts:["Ensuring data privacy compliance","Enhancing data storage capacity","Implementing centralized data repositories","Supporting real-time processing and model deployment"],ans:3,ru:"Для AI/ML в реальном времени главное — поддержка потоковой обработки и деплоя моделей."},
+      {id:105,cat:"data",q:"FutureTech Enterprises wants to adopt a data architecture that supports both cloud environments and on-premises systems for flexible data management. Which emerging trend should they focus on?",opts:["Multi-cloud and hybrid cloud architectures","Event-driven architecture","Real-time data streaming","Data virtualization"],ans:0,ru:"Облако + on-prem = Multi-cloud and hybrid cloud architectures."},
+      // Page 23
+      {id:106,cat:"data",tricky:true,q:"At TechInnovate Corp, the data team is tasked with aligning their data strategy with business goals to improve data management practices. Which data architecture framework would be most suitable for this purpose, ensuring consistency, efficiency, and scalability?",opts:["FEAF","DAMA-DMBOK","TOGAF","Zachman framework"],ans:2,ru:"ОЧЕНЬ ВАЖНАЯ ЛОВУШКА КЛЮЧА: официальный ответ — TOGAF (а НЕ DAMA-DMBOK и не Zachman)!"},
+      {id:107,cat:"arch",q:"What is the main purpose of using wireframing tools in systems analysis?",opts:["To create interactive, high-fidelity prototypes for user testing","To quickly develop low-fidelity mockups of interfaces","To automate the generation of SQL scripts for databases","To manage project timelines and resources"],ans:1,ru:"Wireframing — быстрое создание low-fidelity макетов интерфейсов."},
+      {id:108,cat:"arch",q:"Why are data analysis tools essential for systems analysts when assessing business performance?",opts:["They automate the coding process for application development","They facilitate direct communication between stakeholders and developers","They provide templates for project management documentation","They help extract insights, visualize trends, and support data-driven decision-making"],ans:3,ru:"Инструменты анализа данных извлекают инсайты, визуализируют тренды и помогают принимать решения на основе данных."},
+      {id:109,cat:"model",q:"Jessica, a systems architect, is designing a new customer management system. She wants to make sure that stakeholders clearly understand how data moves through the system, including transformations and storage points. Which diagramming method should she use?",opts:["Data flow diagrams (DFDs)","Use case diagrams","Entity-relationship diagrams (ERDs)","Sequence diagrams"],ans:0,ru:"Движение данных, трансформации и хранилища = DFD (Data Flow Diagram)."},
+      {id:110,cat:"arch",q:"During which phase of the software development lifecycle are rapid prototypes especially valuable for collecting and refining user requirements?",opts:["Requirement analysis phase","Design phase","Implementation phase","Testing phase"],ans:0,ru:"Быстрые прототипы особенно полезны на этапе анализа требований (Requirement analysis phase)."},
+      // Page 24
+      {id:111,cat:"arch",tricky:true,q:"Emily is part of a cross-functional team working on a complex project. She needs a tool to manage tasks, assign responsibilities, and track progress effectively. Which tool should she integrate with Jira to gain a comprehensive view of the project?",opts:["Asana","Google Sheets","Microsoft Word","Lucidchart"],ans:0,ru:"Запомни пару: интеграция с Jira для управления задачами = Asana."},
+      {id:112,cat:"arch",tricky:true,q:"Which simulation tool is widely used for agent-based modeling and system-level simulations in technical environments?",opts:["Microsoft Visio","InVision","NetLogo","Balsamiq"],ans:2,ru:"Запомни инструмент: agent-based modeling / simulation = NetLogo."},
+      {id:113,cat:"pmba",q:"David, a systems architect, is starting a new project and needs to efficiently collect requirements from a large group of stakeholders. Which method should he use?",opts:["Observation sessions","Surveys or questionnaires","Document reviews","One-on-one interviews"],ans:1,ru:"Для БОЛЬШОЙ группы стейкхолдеров эффективны опросы/анкеты (Surveys or questionnaires)."},
+      {id:114,cat:"arch",q:"A team is preparing for a major application overhaul. During a kickoff meeting, the lead architect states that decisions made at this stage will guide design direction and impact future development. What is the team focusing on?",opts:["Selecting a deployment environment","Choosing a coding standard for developers","Defining the system's architectural structure","Documenting implementation specifics"],ans:2,ru:"Решения, определяющие направление дизайна и дальнейшую разработку — это архитектурная структура системы."},
+      {id:115,cat:"arch",q:"Which of the following would typically be created as a result of software architecture design?",opts:["The administrator's user guide","Unified modeling language (UML) diagrams","A collection of system test cases","A completed software requirements specification (SRS)"],ans:1,ru:"Типичный артефакт этапа проектирования архитектуры — UML-диаграммы."},
+      // Page 25
+      {id:116,cat:"model",q:"While developing a patient management system, you need a behavior diagram of a patient as they progress in various stages of their treatment. Which type of unified modeling language (UML) diagram will you use?",opts:["A diagram that displays object interactions over time","A diagram that shows the system's modules and their relationships","A diagram that represents the actual hardware and software environment","A diagram that shows transitions in states, such as waiting, testing, and with the doctor, including events that cause transitions"],ans:3,ru:"Этапы лечения (waiting -> testing -> with doctor) = State diagram (переходы состояний)."},
+      {id:117,cat:"model",q:"A developer joins an ongoing software project. They review Unified Modeling Language (UML) diagrams to understand how system components interact. What is the main benefit of using these diagrams?",opts:["To quickly understand the system structure and relationships","To generate JavaScript automatically","To list the required methods for each class","To specify which parameters to use in the code"],ans:0,ru:"Главная польза UML — быстро понять структуру системы и связи между компонентами."},
+      {id:118,cat:"model",q:"Your organization wants to structure an application into layers that separate presentation, logic, and data management to improve scalability and maintainability. Which of the following architectures will you use?",opts:["Client-server architecture","Microservices architecture","Three-tier architecture","Peer-to-peer architecture"],ans:2,ru:"Разделение на presentation, logic и data = Three-tier architecture."},
+      {id:119,cat:"model",q:"Consider a patient, Teena, who wants to interact with the software to cancel her appointments. How would Teena's instance help developers to use object-oriented analysis and design in this scenario?",opts:["Teena acts as an object instantiated from the patient class, which includes general attributes and methods for patients.","Teena is a special patient class that is coded using personal information.","Teena acts as a method that carries data and behavior required to manage appointments.","Teena is a subclass of a unique patient category that only she belongs to."],ans:0,ru:"Конкретный пациент Teena — экземпляр (объект) класса Patient."},
+      // Page 26
+      {id:120,cat:"model",tricky:true,q:"A developer is designing a desktop application where he wants to add a user interface that directly communicates with the central database server to retrieve data. Which of the following statements describes the correct architecture in this scenario?",opts:["A 2-tier architecture consists of a decentralized network of nodes that are both clients and servers.","A 2-tier architecture consists of producers and consumers of events.","The interface resides on client machines and requests data or services to a server.","The two different tiers are the application and data tiers."],ans:2,ru:"Ловушка ключа: правильный ответ — «The interface resides on client machines and requests data or services to a server» (а не D!)."},
+      {id:121,cat:"model",q:"A startup wants to create a ride-sharing application where user requests trigger notifications to drivers. Which architecture pattern should they use?",opts:["Microservices architecture","Two-tier architecture","Event-driven architecture","Peer-to-peer architecture"],ans:2,ru:"«Запрос запускает уведомление» (trigger notifications) = Event-driven architecture."},
+      {id:122,cat:"model",q:"While launching an application for public users, it is important to secure their information. Which environment should an organization use to launch this application?",opts:["The production team deploys a fully operational production system for general users.","The staging step-up imitates the live environment without public access.","QA teams use a verification system to test application components.","The coding team uses the development environment to build software."],ans:0,ru:"Для публичного запуска используется Production-среда."},
+      {id:123,cat:"model",q:"An organization wants to leverage a server that handles business logic and enables communication between users and server-side applications. Which server is best suited for this requirement?",opts:["Load balancer","Proxy server","Firewall","Application server"],ans:3,ru:"Бизнес-логику обрабатывает Application server."},
+      {id:124,cat:"model",q:"A company is developing a payroll processing system. In its data flow diagram (DFD), one part of the system takes employee work hours and pay rate as input, calculates the salary, and sends the payment data to the bank. What DFD component does this salary calculation represent?",opts:["Process","Data Store","External Entity","Data Flow"],ans:0,ru:"Вычисление зарплаты (преобразование данных) в DFD = Process."},
+      // Page 27
+      {id:125,cat:"model",q:"A retail company is developing an Online Order Management System. Customers place orders through a web interface, validating the order and sending it to the shipping department. In constructing a data flow diagram (DFD) for this system, which component would best represent the shipping department that receives validated orders from the system?",opts:["Process","External Entity","Data Store","Data Flow"],ans:1,ru:"Внешний получатель заказа (отдел доставки) в DFD = External Entity."},
+      {id:126,cat:"model",q:"A university is developing a system to manage course enrollments. Each student can enroll in multiple courses, and each course can have many enrolled students. The system also tracks the date of each enrollment. In designing the entity-relationship diagram (ERD), how should this relationship be represented?",opts:["Add EnrollmentDate as an attribute in both Student and Course entities","Include EnrollmentDate as an attribute of the student entity","Create a separate Enrollment entity linking Student and Course, with EnrollmentDate as an attribute","Directly link Student and Course entities using a one-to-many relationship"],ans:2,ru:"Связь многие-ко-многим + атрибут связи (дата) решается через промежуточную сущность Enrollment."},
+      {id:127,cat:"model",q:"A training company tracks employees and their completed training sessions. The current table includes EmployeeID, EmployeeName, TrainingID, TrainerName. However, TrainerName always depends on TrainingID, not EmployeeID. To bring this design to Third Normal Form (3NF), what should be done?",opts:["Move TrainerName to a separate Training entity and link it to Employee via TrainingID","Duplicate TrainerName in both Employee and Training tables","Keep the current table; it's already normalized","Merge Employee and Training into one entity"],ans:0,ru:"Чтобы убрать транзитивную зависимость (3NF), выносим TrainerName в отдельную сущность Training."},
+      {id:128,cat:"model",q:"A team is designing an online food delivery platform. They need to model how a customer places an order, including interactions between the customer, the ordering system, the payment gateway, and the delivery partner, all in the order they occur during the process. Which UML diagram should they use?",opts:["Class diagram","Sequence diagram","Use case diagram","Activity diagram"],ans:1,ru:"Взаимодействия между участниками В ПОРЯДКЕ ИХ ВЫПОЛНЕНИЯ = Sequence diagram."},
+      // Page 28
+      {id:129,cat:"model",q:'A software architect is tasked with designing the foundational structure of a new Ride-Sharing App. The goal is to define entities like "Driver," "Rider," "Ride," and "Vehicle," their properties, and how they relate to each other in the system. Which UML diagram should the architect use?',opts:["Activity diagram","State machine diagram","Sequence diagram","Class diagram"],ans:3,ru:"Сущности (Driver, Rider, Ride, Vehicle), их свойства и связи = Class diagram."},
+      {id:130,cat:"model",q:"A system must model the flow of actions when a user logs in—entering credentials, validating input, checking authentication, and showing the dashboard. Which UML diagram is best suited for this?",opts:["Activity diagram","Class diagram","Sequence diagram","State diagram"],ans:0,ru:"Поток действий (ввод -> валидация -> аутентификация -> дашборд) = Activity diagram."},
+      {id:131,cat:"arch",q:"A university's student portal is taking several seconds to load grades during peak registration hours. The IT team uses New Relic to track system metrics. What should they do to assess performance?",opts:["Analyze response times and system load using monitoring tools","Redesign the homepage layout","Survey students for new feature ideas","Disable the grade viewing feature temporarily"],ans:0,ru:"Для оценки производительности анализируют время отклика и нагрузку через инструменты мониторинга (New Relic)."},
+      {id:132,cat:"arch",q:"A logistics company maps out a new, automated order fulfillment process to replace its slow, manual system. What phase of Business Process Reengineering does this represent?",opts:["As-Is Analysis","Technology Integration","To-Be Design","Pilot Testing"],ans:2,ru:"Проектирование нового будущего процесса = To-Be Design."},
+      {id:133,cat:"arch",q:"A company's IT team struggles to diagnose issues in their online order system due to a lack of clarity on how data moves between components. Which approach would most effectively improve their ability to troubleshoot and optimize the system?",opts:["Installing additional security protocols","Conducting employee satisfaction surveys","Creating system documentation and data flow diagrams","Running a usability A/B test"],ans:2,ru:"Неясно, как движутся данные -> создать документацию и DFD-диаграммы."},
+      // Page 29
+      {id:134,cat:"arch",q:"Due to disconnected departmental systems, a company is experiencing delays in order fulfillment and inconsistencies in inventory and finance data. Leadership wants a unified solution to improve collaboration and data accuracy across departments. What system should the company implement to address these issues best?",opts:["Upgrading only the sales team's CRM dashboard","Installing a standalone customer feedback tool","Implementing an Enterprise Resource Planning (ERP) system","Adding a business intelligence (BI) visualization layer"],ans:2,ru:"Единая система для склада, финансов и заказов между отделами = ERP."},
+      {id:135,cat:"arch",q:"A mid-sized logistics company is considering a new software solution for managing deliveries. The team wants to ensure the system aligns with their specific workflows, integrates with their existing GPS tools, and supports future scalability. What should they do first to ensure the solution is a good match?",opts:["Ask current employees which software they prefer","Conduct a detailed requirements analysis and system evaluation","Focus only on cost comparisons between vendors","Begin configuring the system based on assumptions"],ans:1,ru:"Перед выбором ПО нужно провести детальный анализ требований и оценку систем."},
+      {id:136,cat:"arch",q:"A financial services company notices delays and repeated data entry in its client onboarding process. Employees manually enter the same information into multiple disconnected systems, leading to errors and frustration. What should the company do to address these inefficiencies most effectively?",opts:["Hire more staff to manage the workload","Redesign the office layout to improve communication","Increase password complexity across systems","Analyze current workflows and identify integration and automation opportunities"],ans:3,ru:"Повторный ручной ввод в разрозненные системы -> проанализировать процессы, интегрировать и автоматизировать."},
+      {id:137,cat:"arch",q:"Users of a company's mobile banking app frequently abandon the process midway when transferring funds. Observations reveal that the steps are unclear and require excessive navigation. What is the most effective way to address this issue?",opts:["Offer discounts for completing transfers","Add more advertisements to guide users","Conduct user testing to identify pain points and streamline the interface","Increase login security requirements"],ans:2,ru:"Проблемы с UX и лишней навигацией решаются пользовательским тестированием и упрощением интерфейса."},
+      // Page 30
+      {id:138,cat:"pmba",q:"What is the primary goal of the requirements elicitation process?",opts:["To verify whether project risks have been mitigated","To allocate resources and create the project schedule","To gather, clarify, and document stakeholder needs to define what the project must deliver","To create the stakeholder register"],ans:2,ru:"Сбор, уточнение и документирование потребностей стейкхолдеров для определения результата проекта."},
+      {id:139,cat:"pmba",q:"Which of the following best describes functional requirements?",opts:["They define what the system or process should do to meet business and stakeholder needs.","They identify industry compliance standards.","They specify performance, security, or usability expectations.","They document transition steps needed for implementation."],ans:0,ru:"Функциональные требования — ЧТО система должна делать."},
+      {id:140,cat:"pmba",q:"Which of the following describes a non-functional requirement?",opts:["The organization must follow data privacy regulations.","The system must load a report within five seconds of user input.","The user must be able to reset passwords.","The system must provide user login functionality."],ans:1,ru:"«Отчёт должен загружаться за 5 секунд» — нефункциональное требование производительности."},
+      {id:141,cat:"pmba",q:"According to the Business Analysis Body of Knowledge (BABOK®) model, which step comes first in the elicitation process?",opts:["Conduct interviews with stakeholders","Prepare for elicitation by identifying stakeholders, methods, and goals","Communicate results to the project sponsor","Manage stakeholder collaboration"],ans:1,ru:"Первый шаг в BABOK® — подготовка (Prepare): стейкхолдеры, методы, цели."},
+      {id:142,cat:"pmba",q:"Why is it important for non-project managers to participate in requirements elicitation?",opts:["They provide operational insights that ensure requirements reflect real business processes","They approve the project charter","They finalize business cases","They complete technical specifications"],ans:0,ru:"Не-PM приносят операционные инсайты о реальных бизнес-процессах."},
+      {id:143,cat:"pmba",q:"What is the main purpose of requirements prioritization?",opts:["To determine which requirements provide the greatest value and should be implemented first","To finalize cost estimates","To assign owners for each requirement","To remove unapproved requirements"],ans:0,ru:"Выявить требования с наибольшей ценностью для первоочередной реализации."},
+      // Page 31
+      {id:144,cat:"ai",q:"How can Generative Artificial Intelligence (AI) assist during the preparation phase of requirements elicitation?",opts:["By scheduling team meetings","By generating stakeholder lists, drafting interview guides, and suggesting elicitation techniques","By conducting stakeholder interviews automatically","By validating requirements after project closure"],ans:1,ru:"На подготовке ИИ помогает составить списки стейкхолдеров, гайды интервью и подобрать техники."},
+      {id:145,cat:"pmba",q:"What is the primary role of the Business Analyst (BA) during the pre-initiation phase of a project?",opts:["To identify business needs, assess the current and future states, and develop a business case for executive review","To approve the Project Charter and authorize the project to proceed","To assign resources and develop the detailed project schedule","To manage procurement and vendor selection for solution delivery"],ans:0,ru:"На пред-инициации BA выявляет бизнес-потребности, оценивает As-Is/To-Be и готовит бизнес-кейс."},
+      {id:146,cat:"pmba",q:"What is the primary purpose of a Responsibility Assignment Matrix (RACI Matrix)?",opts:["To clarify roles and responsibilities by identifying who is Responsible, Accountable, Consulted, and Informed for each task or deliverable","To document the communication preferences of each stakeholder","To track project risks and assign mitigation strategies","To estimate project costs and assign budget categories"],ans:0,ru:"RACI: Responsible, Accountable, Consulted, Informed — разграничение ролей и ответственности."},
+      {id:147,cat:"pmba",q:"Why should a Stakeholder Register include a version number and date?",opts:["Because the document evolves as the project progresses and must reflect the most current stakeholder information","Because version numbers are required for all financial reporting documents","Because each stakeholder must approve their entry before the project starts","Because the project manager must submit it weekly for executive review"],ans:0,ru:"Реестр стейкхолдеров живой документ, поэтому нужны версия и дата актуальности."},
+      // Page 32
+      {id:148,cat:"pmba",q:"In the Salience Model, which type of stakeholder holds power, legitimacy, and urgency and requires the highest level of engagement?",opts:["Dominant Stakeholder","Dangerous Stakeholder","Dormant Stakeholder","Definitive Stakeholder"],ans:3,ru:"Все три атрибута (Power + Legitimacy + Urgency) = Definitive Stakeholder."},
+      {id:149,cat:"pmba",q:"Which statement best explains why the Stakeholder Engagement Plan should be reviewed and updated regularly?",opts:["Because project budgets and schedules are managed through this plan","Because stakeholder power, interest, and commitment levels can change throughout the project lifecycle","Because it must be submitted to each stakeholder for validation","Because it replaces the Stakeholder Register and Communications Plan over time"],ans:1,ru:"Власть, интерес и вовлечённость стейкхолдеров меняются в течение жизненного цикла проекта."},
+      {id:150,cat:"pmba",q:"Which of the following is an interpersonal skill identified by the Project Management Institute (PMI) as essential to success during the Executing Phase?",opts:["Cost estimating","Conflict management","Procurement closure","Requirements elicitation"],ans:1,ru:"Межличностный навык PMI для фазы Executing — Conflict management (управление конфликтами)."},
+      {id:151,cat:"pmba",q:"Why is version control important in a Communications Management Plan?",opts:["Because it eliminates the need to notify stakeholders about changes","Because communication needs and stakeholders often change, requiring updates to keep the plan current","Because it ensures the same file name is used for every update","Because the plan should never change once approved"],ans:1,ru:"Контроль версий нужен, потому что стейкхолдеры и их потребности в коммуникации меняются."},
+      {id:152,cat:"model",tricky:true,q:"Which of the following is a key step in creating an effective process handbook?",opts:["The need for daily updates to processes","The requirement for minimal documentation","Involvement of multiple stakeholders and systems","Processes being linear and straightforward"],ans:2,ru:"Для эффективного справочника процессов важно вовлечение разных стейкхолдеров и систем."},
+      // Page 33
+      {id:153,cat:"model",q:"How can SIPOC analysis help in identifying process improvements in a business setting?",opts:["By eliminating the need for process documentation, it streamlines process improvement.","By clearly mapping out suppliers, inputs, processes, outputs, and customers, it helps identify inefficiencies and areas for improvement.","It provides a detailed financial analysis to justify process improvements.","It focuses solely on customer feedback to determine process changes."],ans:1,ru:"SIPOC описывает Suppliers, Inputs, Processes, Outputs, Customers и подсвечивает точки улучшений."},
+      {id:154,cat:"model",q:"Why are swimlane diagrams especially valuable for complex processes?",opts:["They eliminate the need for validation.","They visually reveal handoffs and accountability.","They are only used in software.","They remove the need to analyze roles."],ans:1,ru:"Дорожки (swimlanes) наглядно показывают передачи работы (handoffs) и ответственность."},
+      {id:155,cat:"model",q:"What is the primary purpose of subprocesses in BPMN?",opts:["To auto-assign swimlanes","To add every detail into the main workflow","To simplify diagrams by grouping related activities","To eliminate the need for gateways"],ans:2,ru:"Подпроцессы в BPMN упрощают схему за счёт группировки связанных действий."},
+      {id:156,cat:"model",q:"Which component is essential in creating an effective process map?",opts:["Including every possible subprocess","Using only standardized symbols","Focusing solely on the end result","Clear identification of process boundaries"],ans:3,ru:"Ключевой элемент эффективной карты процесса — чёткие границы (process boundaries)."},
+      {id:157,cat:"model",q:"Why are narratives required in regulated industries?",opts:["Narratives automate reporting.","Narratives provide a written explanation for operational traceability.","Narratives provide complete compliance without additional documentation.","Narratives replace training documentation."],ans:1,ru:"В регулируемых отраслях текстовые описания (narratives) нужны для операционной прослеживаемости."},
+      // Page 34
+      {id:158,cat:"model",q:"Which of the following is a key advantage of using a process narrative with a process map?",opts:["Narratives eliminate version control.","Narratives remove all decision points.","Maps become optional.","Narratives provide operational detail."],ans:3,ru:"Narrative дополняет схему необходимыми операционными деталями."},
+      {id:159,cat:"model",q:"What is the primary purpose of a SIPOC diagram?",opts:["To fully automate the process","To create complexity early","To clarify suppliers, inputs, core steps, outputs, and customers","To define timing and responsibilities"],ans:2,ru:"Главная цель SIPOC — прояснить поставщиков, входы, ключевые шаги, выходы и клиентов."},
+      {id:160,cat:"model",q:"Which of the following is a limitation of SIPOC?",opts:["It cannot identify suppliers/customers.","It does not include detailed steps, decisions, or responsibilities.","It creates unnecessary complexity.","It cannot be used for new processes."],ans:1,ru:"Ограничение SIPOC — отсутствие детальных шагов, точек решений и ролей/ответственности."},
+      {id:161,cat:"model",q:"Which technique is useful for mapping complex business processes?",opts:["Relying solely on text-based documentation","Focusing on financial outcomes only","Using hierarchical decomposition to break down processes","Using a single diagram for the entire organization"],ans:2,ru:"Сложные процессы описывают через иерархическую декомпозицию (hierarchical decomposition)."}
+    ];
+
+    const STORE_KEY = "sysarch_exam_trainer_v1";
+    const THEME_KEY = "sysarch_exam_theme_v1";
+    let state = { solved: {}, wrong: {}, flagged: {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      if (saved && typeof saved === "object") {
+        state.solved = saved.solved || {};
+        state.wrong = saved.wrong || {};
+        state.flagged = saved.flagged || {};
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+
+    function updateThemeIcon() {
+      const attr = document.documentElement.getAttribute("data-theme");
+      const isDark = attr ? attr === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.getElementById("themeBtn").textContent = isDark ? "☀" : "☾";
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      const isDark = attr ? attr === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      updateThemeIcon();
+    });
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+      updateGlobalStats();
+    }
+    function updateGlobalStats() {
+      const solvedCount = Object.keys(state.solved).length;
+      document.getElementById("globalStats").textContent = `${solvedCount} / ${BANK.length}`;
+      document.getElementById("globalBar").style.width = `${Math.round((solvedCount / BANK.length) * 100)}%`;
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = {
+      quiz: document.getElementById("tab-quiz"),
+      cards: document.getElementById("tab-cards"),
+      browse: document.getElementById("tab-browse"),
+      cheatsheet: document.getElementById("tab-cheatsheet")
+    };
+    let currentTab = "quiz";
+    function switchTab(name) {
+      currentTab = name;
+      Object.entries(sections).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
+      tabBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === name));
+      if (name === "browse") renderBrowse();
+      if (name === "cards" && cardDeck.length === 0) buildCardDeck(false);
+      if (name === "cheatsheet") renderTrickyCheat();
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // Quiz
+    let session = null;
+    function buildPool(cat, mode) {
+      let pool = cat === "all" ? BANK.slice() : BANK.filter(x => x.cat === cat);
+      if (mode === "tricky") pool = pool.filter(x => x.tricky);
+      else if (mode === "wrong") pool = pool.filter(x => state.wrong[x.id]);
+      else if (mode === "unseen") pool = pool.filter(x => !state.solved[x.id]);
+      else if (mode === "flagged") pool = pool.filter(x => state.flagged[x.id]);
+      if (mode === "exam30") pool = shuffle(pool).slice(0, 30);
+      else if (mode === "all_shuffled") pool = shuffle(pool);
+      return pool;
+    }
+
+    function startSession(pool) {
+      const msg = document.getElementById("setupMsg");
+      if (!pool.length) {
+        msg.textContent = "В выбранном фильтре пока нет вопросов. Выбери другой режим или тему.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      msg.classList.add("hidden");
+      const shufOpts = document.getElementById("shuffleOpts").checked;
+      const feedback = document.getElementById("quizFeedback").value;
+      session = {
+        items: pool.map(q => ({ q, order: shufOpts ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] })),
+        idx: 0,
+        picks: {},
+        feedback,
+        active: true
+      };
+      document.getElementById("quizSetup").classList.add("hidden");
+      document.getElementById("quizSummary").classList.add("hidden");
+      document.getElementById("quizActive").classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function countSessionScores() {
+      let r = 0, w = 0;
+      session.items.forEach((it, i) => {
+        if (session.picks[i] !== undefined) {
+          if (session.picks[i] === it.q.ans) r++; else w++;
+        }
+      });
+      return { r, w };
+    }
+
+    function renderQuestion() {
+      const it = session.items[session.idx];
+      const q = it.q;
+      const picked = session.picks[session.idx];
+      const total = session.items.length;
+
+      document.getElementById("qCounter").textContent = `${session.idx + 1} / ${total}`;
+      document.getElementById("qNum").textContent = q.id;
+      document.getElementById("qText").textContent = q.q;
+      document.getElementById("qBadgeCat").textContent = CATS[q.cat] || q.cat;
+      document.getElementById("qBadgeTricky").classList.toggle("hidden", !q.tricky);
+      document.getElementById("qProgressBar").style.width = `${Math.round(((session.idx + 1) / total) * 100)}%`;
+
+      const scores = countSessionScores();
+      document.getElementById("qRightCount").textContent = session.feedback === "instant" ? scores.r : "—";
+      document.getElementById("qWrongCount").textContent = session.feedback === "instant" ? scores.w : "—";
+
+      const flagBtn = document.getElementById("qFlagBtn");
+      flagBtn.textContent = state.flagged[q.id] ? "★" : "☆";
+      flagBtn.style.color = state.flagged[q.id] ? "var(--warning)" : "var(--muted)";
+
+      const optsWrap = document.getElementById("qOptions");
+      optsWrap.innerHTML = "";
+      const reveal = session.feedback === "instant" && picked !== undefined;
+      it.order.forEach((origIdx, dispIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (reveal) {
+          btn.disabled = true;
+          if (origIdx === q.ans) btn.classList.add("correct");
+          else if (origIdx === picked) btn.classList.add("wrong");
+          else btn.classList.add("dim");
+        } else if (picked === origIdx) {
+          btn.classList.add("picked");
+        }
+        btn.innerHTML = `<span class="opt-num">${dispIdx + 1}</span><span>${escapeHtml(q.opts[origIdx])}</span>`;
+        btn.addEventListener("click", () => pickOption(origIdx));
+        optsWrap.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("qExplanation");
+      if (reveal) {
+        const isOk = picked === q.ans;
+        expBox.classList.remove("hidden", "ok", "err");
+        expBox.classList.add(isOk ? "ok" : "err");
+        document.getElementById("qExpTitle").textContent = isOk ? "Верно!" : "Неверно";
+        document.getElementById("qExpBody").textContent = q.ru;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      document.getElementById("prevQBtn").disabled = session.idx === 0;
+      document.getElementById("nextQBtn").textContent = session.idx === total - 1 ? "Итог" : "Далее →";
+    }
+
+    function pickOption(origIdx) {
+      if (!session || !session.active) return;
+      const it = session.items[session.idx];
+      if (session.feedback === "instant" && session.picks[session.idx] !== undefined) return;
+      session.picks[session.idx] = origIdx;
+      const isOk = origIdx === it.q.ans;
+      state.solved[it.q.id] = isOk ? "ok" : "err";
+      if (isOk) delete state.wrong[it.q.id];
+      else state.wrong[it.q.id] = true;
+      saveState();
+      renderQuestion();
+    }
+
+    function finishSession() {
+      session.active = false;
+      document.getElementById("quizActive").classList.add("hidden");
+      document.getElementById("quizSummary").classList.remove("hidden");
+      const total = session.items.length;
+      let right = 0, wrong = 0, skip = 0;
+      const wrongItems = [];
+      session.items.forEach((it, i) => {
+        const p = session.picks[i];
+        if (p === undefined) skip++;
+        else if (p === it.q.ans) right++;
+        else { wrong++; wrongItems.push({ q: it.q, p }); }
+      });
+      const pct = total ? Math.round((right / total) * 100) : 0;
+      const pctEl = document.getElementById("sumPct");
+      pctEl.textContent = `${pct}%`;
+      pctEl.style.color = pct >= 80 ? "var(--success)" : pct >= 60 ? "var(--warning)" : "var(--error)";
+      document.getElementById("sumSubtitle").textContent = pct >= 80 ? "Отличный результат! Готов к экзамену." : pct >= 60 ? "Неплохо, добей ошибки." : "Разбери ошибки и пройди ловушки ещё раз.";
+      document.getElementById("sumRight").textContent = right;
+      document.getElementById("sumWrong").textContent = wrong;
+      document.getElementById("sumSkip").textContent = skip;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      retryBtn.classList.toggle("hidden", wrongItems.length === 0);
+      retryBtn.onclick = () => startSession(wrongItems.map(x => x.q));
+
+      const rev = document.getElementById("sumReview");
+      rev.innerHTML = "";
+      if (wrongItems.length) {
+        const h = document.createElement("div");
+        h.style.cssText = "font-size:14px;font-weight:700;padding-top:6px;";
+        h.textContent = "Разбор ошибок:";
+        rev.appendChild(h);
+        wrongItems.forEach(({ q, p }) => {
+          const card = document.createElement("div");
+          card.className = "rev-item";
+          card.innerHTML = `
+            <div style="font-weight:600">#${q.id}. ${escapeHtml(q.q)}</div>
+            <div style="color:var(--error)">Твой ответ: ${escapeHtml(q.opts[p])}</div>
+            <div style="color:var(--success);font-weight:600">Правильно: ${escapeHtml(q.opts[q.ans])}</div>
+            <div style="color:var(--muted)">${escapeHtml(q.ru)}</div>`;
+          rev.appendChild(card);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      startSession(buildPool(document.getElementById("quizCat").value, document.getElementById("quizMode").value));
+    });
+    document.getElementById("prevQBtn").addEventListener("click", () => {
+      if (session && session.idx > 0) { session.idx--; renderQuestion(); }
+    });
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      if (!session) return;
+      if (session.idx < session.items.length - 1) { session.idx++; renderQuestion(); }
+      else finishSession();
+    });
+    document.getElementById("exitQuizBtn").addEventListener("click", finishSession);
+    document.getElementById("newQuizBtn").addEventListener("click", () => {
+      document.getElementById("quizSummary").classList.add("hidden");
+      document.getElementById("quizSetup").classList.remove("hidden");
+    });
+    document.getElementById("qFlagBtn").addEventListener("click", () => {
+      if (!session) return;
+      const id = session.items[session.idx].q.id;
+      if (state.flagged[id]) delete state.flagged[id]; else state.flagged[id] = true;
+      saveState();
+      renderQuestion();
+    });
+
+    // Flashcards
+    let cardDeck = [], cardIdx = 0, cardFlipped = false;
+    function buildCardDeck(doShuffle) {
+      const cat = document.getElementById("cardCat").value;
+      if (cat === "all") cardDeck = BANK.slice();
+      else if (cat === "tricky") cardDeck = BANK.filter(x => x.tricky);
+      else cardDeck = BANK.filter(x => x.cat === cat);
+      if (doShuffle) cardDeck = shuffle(cardDeck);
+      cardIdx = 0; cardFlipped = false;
+      renderCard();
+    }
+    function renderCard() {
+      if (!cardDeck.length) return;
+      const q = cardDeck[cardIdx];
+      document.getElementById("cardIdx").textContent = cardIdx + 1;
+      document.getElementById("cardTotal").textContent = cardDeck.length;
+      document.getElementById("cardMeta").textContent = `#${q.id} · ${CATS[q.cat]}${q.tricky ? " · Ловушка" : ""}`;
+      document.getElementById("cardFront").textContent = q.q;
+      document.getElementById("cardAnswer").textContent = q.opts[q.ans];
+      document.getElementById("cardHint").textContent = q.ru;
+      document.getElementById("cardFront").classList.toggle("hidden", cardFlipped);
+      document.getElementById("cardBack").classList.toggle("hidden", !cardFlipped);
+      document.getElementById("cardSideLabel").textContent = cardFlipped ? "Ответ · тапни назад" : "Вопрос · тапни для ответа";
+      document.getElementById("cardFlipBtn").textContent = cardFlipped ? "Вопрос" : "Ответ";
+    }
+    function flipCard() { cardFlipped = !cardFlipped; renderCard(); }
+    function stepCard(d) {
+      if (!cardDeck.length) return;
+      cardIdx = (cardIdx + d + cardDeck.length) % cardDeck.length;
+      cardFlipped = false;
+      renderCard();
+    }
+    document.getElementById("cardCat").addEventListener("change", () => buildCardDeck(false));
+    document.getElementById("cardShuffleBtn").addEventListener("click", () => buildCardDeck(true));
+    document.getElementById("flashCard").addEventListener("click", flipCard);
+    document.getElementById("cardFlipBtn").addEventListener("click", flipCard);
+    document.getElementById("cardPrevBtn").addEventListener("click", () => stepCard(-1));
+    document.getElementById("cardNextBtn").addEventListener("click", () => stepCard(1));
+
+    // Browse
+    function renderBrowse() {
+      const qStr = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("browseCat").value;
+      const flt = document.getElementById("browseFilter").value;
+      const list = BANK.filter(item => {
+        if (cat !== "all" && item.cat !== cat) return false;
+        if (flt === "tricky" && !item.tricky) return false;
+        if (flt === "wrong" && !state.wrong[item.id]) return false;
+        if (flt === "flagged" && !state.flagged[item.id]) return false;
+        if (flt === "unseen" && state.solved[item.id]) return false;
+        if (qStr) {
+          const hay = (item.q + " " + item.opts.join(" ") + " " + item.ru + " #" + item.id).toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+      document.getElementById("browseCount").textContent = list.length;
+      const container = document.getElementById("browseList");
+      container.innerHTML = "";
+      list.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "card browse-item";
+        const statusDot = state.wrong[item.id]
+          ? `<span class="score-err">✗ Ошибка</span>`
+          : state.solved[item.id] === "ok"
+          ? `<span class="score-ok">✓ Верно</span>`
+          : `<span style="color:var(--muted)">Не решён</span>`;
+        el.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;">
+            <div class="meta-group">
+              <b style="font-family:ui-monospace,monospace">#${item.id}</b>
+              <span class="pill">${CATS[item.cat]}</span>
+              ${item.tricky ? '<span class="pill pill-warn">Ловушка</span>' : ""}
+            </div>
+            <div class="meta-group">
+              ${statusDot}
+              <button data-flag="${item.id}" class="btn btn-sm btn-icon" style="color:${state.flagged[item.id] ? 'var(--warning)' : 'var(--muted)'}">${state.flagged[item.id] ? "★" : "☆"}</button>
+            </div>
+          </div>
+          <div class="browse-q">${escapeHtml(item.q)}</div>
+          <ul class="browse-opts">
+            ${item.opts.map((o, idx) => idx === item.ans
+              ? `<li class="ok">✓ ${escapeHtml(o)}</li>`
+              : `<li>• ${escapeHtml(o)}</li>`).join("")}
+          </ul>
+          <div class="browse-ru">${escapeHtml(item.ru)}</div>`;
+        el.querySelector("[data-flag]").addEventListener("click", () => {
+          if (state.flagged[item.id]) delete state.flagged[item.id]; else state.flagged[item.id] = true;
+          saveState();
+          renderBrowse();
+        });
+        container.appendChild(el);
+      });
+    }
+    document.getElementById("searchInput").addEventListener("input", renderBrowse);
+    document.getElementById("browseCat").addEventListener("change", renderBrowse);
+    document.getElementById("browseFilter").addEventListener("change", renderBrowse);
+
+    // Cheatsheet tricky
+    function renderTrickyCheat() {
+      const box = document.getElementById("trickySummaryList");
+      box.innerHTML = "";
+      BANK.filter(x => x.tricky).forEach(item => {
+        const div = document.createElement("div");
+        div.className = "tricky-item";
+        div.innerHTML = `<b>#${item.id}: ${escapeHtml(item.opts[item.ans])}</b><span>${escapeHtml(item.ru)}</span>`;
+        box.appendChild(div);
+      });
+    }
+
+    // Reset
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("Сбросить весь сохранённый прогресс, ошибки и избранные вопросы?")) return;
+      state = { solved: {}, wrong: {}, flagged: {} };
+      saveState();
+      if (currentTab === "browse") renderBrowse();
+    });
+
+    // Keyboard
+    document.addEventListener("keydown", e => {
+      if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
+      if (currentTab === "quiz" && session && session.active) {
+        if (["1","2","3","4"].includes(e.key)) {
+          const it = session.items[session.idx];
+          if (it.order[Number(e.key) - 1] !== undefined) pickOption(it.order[Number(e.key) - 1]);
+        } else if (e.key === "Enter" || e.key === "ArrowRight") document.getElementById("nextQBtn").click();
+        else if (e.key === "ArrowLeft") document.getElementById("prevQBtn").click();
+      } else if (currentTab === "cards") {
+        if (e.key === " ") { e.preventDefault(); flipCard(); }
+        else if (e.key === "ArrowRight") stepCard(1);
+        else if (e.key === "ArrowLeft") stepCard(-1);
+      }
+    });
+
+    updateThemeIcon();
+    updateGlobalStats();
+    switchTab("quiz");
+  </script>
+</body>
+</html>
